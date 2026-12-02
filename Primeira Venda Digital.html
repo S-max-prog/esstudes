@@ -1,0 +1,1209 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Primeira Venda Digital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: cabeçalho com notificação de venda, trilha de módulos em grade, leitura em coluna única de 68ch */
+:root{
+  --bg:#FFFFFF; --surface:#F5F8FF; --ink:#000000; --muted:#44506B; --line:#C5D3EE;
+  --accent:#1D4ED8; --accent-ink:#FFFFFF; --accent-soft:#E6EEFF;
+  --warn:#000000; --warn-soft:#E3EBFA; --bad:#000000; --bad-soft:#F1F5FD;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --surface:#080E1D; --ink:#FFFFFF; --muted:#A9B8D6; --line:#1F2D4D;
+    --accent:#4F8FFF; --accent-ink:#00112E; --accent-soft:#0D1A38;
+    --warn:#FFFFFF; --warn-soft:#0F1A33; --bad:#FFFFFF; --bad-soft:#0A1226; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#080E1D; --ink:#FFFFFF; --muted:#A9B8D6; --line:#1F2D4D;
+  --accent:#4F8FFF; --accent-ink:#00112E; --accent-soft:#0D1A38;
+  --warn:#FFFFFF; --warn-soft:#0F1A33; --bad:#FFFFFF; --bad-soft:#0A1226; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.55rem;font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0 0 .9em}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* topo */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:700;font-size:1.05rem}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);font:600 .9rem var(--body);padding:8px 12px;border-radius:8px;cursor:pointer;text-decoration:none}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{background:var(--surface);color:var(--ink);border-color:var(--line)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding-block:28px 12px}
+.hero p.lead{font-size:1.1rem;color:var(--muted);max-width:52ch;margin-top:14px}
+.notif{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;min-width:0}
+.notif .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--accent);color:var(--accent-ink)}
+.notif .row{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;border-top:1px dashed var(--line);padding-top:9px}
+.notif .row b{font-family:var(--mono);font-weight:600}
+.notif .big{font-family:var(--mono);font-weight:600;font-size:1.9rem;color:var(--accent);line-height:1.1}
+.fine{font-size:.78rem;color:var(--muted)}
+
+.progress{margin-top:22px;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+
+/* trilha */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:18px}
+.mod{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);min-width:0}
+.mod:hover{border-color:var(--accent)}
+.mod .n{font-family:var(--mono);font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between}
+.mod .t{font-family:var(--display);font-weight:600;font-size:1.1rem;line-height:1.25}
+.mod .d{font-size:.88rem;color:var(--muted)}
+.mod.done .n span:last-child{color:var(--accent);font-weight:600}
+.sec-title{margin-top:36px}
+
+/* leitura */
+.read{max-width:68ch;margin:0 auto;padding-top:12px}
+.crumb{display:inline-block;margin:6px 0 18px;font-size:.9rem;font-weight:600}
+.read .lead{font-size:1.12rem;color:var(--muted);margin-top:12px}
+.read h2{margin:34px 0 10px}
+.read ul,.read ol{padding-left:1.25em;margin:0 0 1em}
+.read li{margin-bottom:.4em}
+.box{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px;margin:18px 0}
+.box.tip{background:var(--accent-soft);border-color:var(--line)}
+.box.warn{background:var(--warn-soft);border:1px solid var(--ink)}
+.box .k{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.box.tip .k{color:var(--accent)} .box.warn .k{color:var(--warn)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+code,.code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:1px 6px;border-radius:5px}
+.formula{font-family:var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem;overflow-x:auto}
+
+/* explicação */
+.simple{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:20px 0 14px}
+.simple .k,.ex .k{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.simple p{margin:0;font-size:1.02rem}
+.simple ul{margin:4px 0 0;padding-left:1.2em}
+.ex{border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin:0 0 8px;background:var(--surface)}
+.ex p{margin:0;font-size:.95rem}
+.gl{margin:0;display:grid;gap:8px}
+.gl>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.gl dt{font-family:var(--display);font-weight:600}
+.gl dd{margin:2px 0 0;color:var(--muted);font-size:.94rem}
+input[type=search]{width:100%;font:500 1rem var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+
+/* quiz */
+.quiz{margin-top:30px;display:grid;gap:14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.q p.qt{font-weight:600;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:8px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.right{background:var(--accent-soft);border:2px solid var(--accent);font-weight:600}
+.opt.right::before{content:"✓ "}
+.opt.wrong{background:var(--bad-soft);border:2px dashed var(--bad);text-decoration:line-through}
+.opt.wrong::before{content:"✗ ";text-decoration:none;display:inline-block}
+.why{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+
+.btn{appearance:none;border:0;background:var(--accent);color:var(--accent-ink);font:600 .95rem var(--body);padding:11px 18px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px}
+
+/* calculadora */
+.tool{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+label:first-child{margin-top:0}
+input[type=number]{width:100%;font:500 1rem var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.hint{font-size:.78rem;color:var(--muted);margin-top:3px}
+.best{color:var(--accent);font-weight:600}
+.res{margin-top:14px}
+
+/* plano */
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.day h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.day h3 small{font:500 .78rem var(--mono);color:var(--muted);white-space:nowrap}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:.95rem}
+.chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.chk.on span{color:var(--muted);text-decoration:line-through}
+
+/* rota de 17 dias */
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.pick .btn{font-size:.9rem;padding:9px 14px}
+.chap{margin-top:36px}
+.chap-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.chap-h h2{margin:0}
+.chap-h .mono{font-size:.8rem;color:var(--muted)}
+.chap-sub{color:var(--muted);margin:8px 0 0;font-size:.95rem}
+.mref{display:block;margin-top:8px;font-size:.84rem;color:var(--muted)}
+.mref a{color:var(--ink);font-weight:600}
+.pathtag{font:600 .68rem var(--mono);letter-spacing:.04em;border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:6px;color:var(--muted);white-space:nowrap}
+.rules{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:.95rem}
+.rules li::before{content:counter(r);font:600 1rem var(--mono);color:var(--accent)}
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr}
+  .tool{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <span class="brand">Primeira Venda Digital</span>
+    <nav class="tabs" id="tabs" aria-label="Seções do curso">
+      <a class="tab" href="#trilha" data-tab="trilha">Trilha</a>
+      <a class="tab" href="#calculadora" data-tab="calculadora">Calculadora</a>
+      <a class="tab" href="#rota" data-tab="rota">Rota de 17 dias</a>
+      <a class="tab" href="#plano" data-tab="plano">Plano de 14 dias</a>
+      <a class="tab" href="#dicionario" data-tab="dicionario">Dicionário</a>
+    </nav>
+  </div>
+  <main id="app"></main>
+</div>
+
+<script>
+/* ---------- dados ---------- */
+var PLATS = {
+  cakto_pix:   {nome:'Cakto, Pix',      pct:0,    fixo:2.49, prazo:'Pix em D+1'},
+  cakto_cartao:{nome:'Cakto, cartão',   pct:4.99, fixo:2.49, prazo:'até 15 dias'},
+  cakto_boleto:{nome:'Cakto, boleto',   pct:4.99, fixo:2.49, prazo:'conferir no painel'},
+  kiwify:      {nome:'Kiwify, qualquer meio', pct:8.99, fixo:2.49, prazo:'cartão 15 dias; Pix e boleto 2 dias'}
+};
+function brl(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+function taxa(p,pl){ return p*pl.pct/100 + pl.fixo; }
+
+function ul(a){ return '<ul>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'; }
+function ol(a){ return '<ol>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>'; }
+function tip(t,h){ return '<div class="box tip"><div class="k">'+t+'</div>'+h+'</div>'; }
+function warn(t,h){ return '<div class="box warn"><div class="k">'+t+'</div>'+h+'</div>'; }
+function tbl(head,rows){
+  return '<div class="scroll"><table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+
+    rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';
+}
+
+var MODS = [
+{ id:'m1', t:'Como o mercado digital funciona', d:'Produto digital, produtor, afiliado e plataforma.', time:'15 min',
+  lead:'Antes de criar qualquer coisa, entenda quem faz o quê e por quais dois caminhos você pode chegar à primeira venda.',
+  body:
+  '<h2>O que é um produto digital</h2>'+
+  '<p>É qualquer coisa que o cliente recebe pela internet, sem frete: curso em vídeo, e-book, mentoria em grupo, planilha, pacote de modelos, comunidade paga, aula ao vivo gravada, consultoria em formato de pacote.</p>'+
+  '<h2>Quem participa de uma venda</h2>'+
+  tbl(['Papel','O que faz','Como ganha'],[
+    ['Produtor','Cria o produto, define preço e oferta, dá suporte.','Preço menos taxa da plataforma e comissões.'],
+    ['Afiliado','Divulga o produto de outra pessoa com um link próprio.','Percentual de cada venda feita pelo link.'],
+    ['Coprodutor','Sócio do produtor em parte do trabalho (tráfego, edição, vendas).','Percentual combinado em contrato.'],
+    ['Plataforma','Checkout, pagamento, entrega, área de membros, reembolso.','Taxa por venda aprovada.'],
+    ['Comprador','Paga e recebe acesso.','Resultado prometido na oferta.']
+  ])+
+  '<h2>Dois caminhos para a primeira venda</h2>'+
+  '<p><b>Vender o seu produto.</b> Você controla oferta, preço e relacionamento. Exige criar o conteúdo e atrair o público.</p>'+
+  '<p><b>Ser afiliado.</b> Você não cria nada. Depende de levar gente até o link, o que exige conteúdo ou anúncio, e de escolher um produto que converta bem.</p>'+
+  tip('Sobre expectativas','<p>A primeira venda costuma vir de pessoas que já conhecem você: seguidores, contatos de WhatsApp, clientes antigos. Não existe renda garantida no mercado digital. Quem promete isso costuma ter algo a vender.</p>'),
+  quiz:[
+   {q:'Quem recebe uma taxa por venda aprovada?', o:['O afiliado','A plataforma de vendas','O comprador'], a:1, why:'Plataformas como Cakto e Kiwify não cobram mensalidade e ficam com uma taxa sobre cada venda aprovada.'},
+   {q:'Qual caminho dispensa criar um produto?', o:['Ser afiliado','Ser produtor','Ser coprodutor'], a:0, why:'O afiliado divulga o produto de outra pessoa e ganha comissão por venda.'}
+  ],
+  act:'Escreva em uma frase qual caminho você vai seguir primeiro (produtor ou afiliado) e por quê.'
+},
+{ id:'m2', t:'Escolher nicho e ideia de produto', d:'Problema, público, resultado e validação.', time:'20 min',
+  lead:'Uma boa ideia resolve um problema específico de uma pessoa específica. Aqui você escolhe e testa antes de gastar semanas produzindo.',
+  body:
+  '<h2>A frase da promessa</h2>'+
+  '<div class="formula">Ajudo [quem] a [resultado concreto] em [prazo] sem [maior objeção].</div>'+
+  '<p>Exemplo: "Ajudo mães que trabalham em casa a montar uma rotina de estudos de 30 minutos por dia, sem precisar de cursinho." Quanto mais específica a frase, mais fácil de vender e de divulgar.</p>'+
+  '<h2>Onde procurar ideias</h2>'+
+  ul(['O que as pessoas já perguntam para você no WhatsApp e no Direct.','Sua experiência real: profissão, concurso aprovado, hobby que você domina, problema que você resolveu.','Comentários e dúvidas em grupos e posts do assunto.','Produtos que já vendem: leia as avaliações e veja o que faltou neles.'])+
+  '<h2>Formatos simples para começar</h2>'+
+  tbl(['Formato','Esforço','Preço comum de entrada'],[
+    ['E-book ou guia em PDF','Baixo','R$ 9 a R$ 47'],
+    ['Planilha ou modelos prontos (Canva, Notion, Excel)','Baixo a médio','R$ 19 a R$ 67'],
+    ['Minicurso em vídeo (3 a 6 aulas)','Médio','R$ 37 a R$ 197'],
+    ['Aula ao vivo ou workshop','Médio','R$ 27 a R$ 147'],
+    ['Mentoria em grupo','Alto (tempo seu)','Acima de R$ 297']
+  ])+
+  '<p class="fine">Faixas de preço são referências de mercado para você se situar, não regras. Teste com o seu público.</p>'+
+  '<h2>Valide antes de produzir</h2>'+
+  ol(['Converse com 5 pessoas do seu público e pergunte qual é a maior dificuldade delas.','Poste uma enquete nos stories com duas ideias e veja qual ganha.','Descreva o produto e abra uma lista de espera ou uma pré-venda com preço de lançamento.','Só produza o conteúdo completo depois que alguém demonstrar interesse real, de preferência pagando.'])+
+  warn('Cuidado com áreas sensíveis','<p>Saúde, finanças e resultados estéticos têm regras mais rígidas de publicidade. Não prometa cura, ganho garantido ou resultado igual para todos.</p>'),
+  quiz:[
+   {q:'Qual é o melhor momento para produzir o conteúdo completo?', o:['Antes de falar com qualquer pessoa','Depois de ver interesse real, como lista de espera ou pré-venda','Só depois de pagar anúncios'], a:1, why:'Validar primeiro evita semanas de trabalho em algo que ninguém quer comprar.'},
+   {q:'Qual promessa é mais forte?', o:['Aprenda marketing digital','Ajudo manicures a conseguir 10 clientes fixas em 30 dias usando só o Instagram','Mude de vida agora'], a:1, why:'Ela diz quem, qual resultado e em quanto tempo. Isso facilita a decisão de compra.'}
+  ],
+  act:'Preencha a frase da promessa para a sua ideia e mostre para 3 pessoas do público.'
+},
+{ id:'m3', t:'Montar a oferta', d:'Promessa, preço, bônus e garantia.', time:'20 min',
+  lead:'O produto é o que a pessoa recebe. A oferta é a razão pela qual ela decide comprar hoje.',
+  body:
+  '<h2>Peças da oferta</h2>'+
+  ul(['<b>Promessa:</b> o resultado, em linguagem do cliente.','<b>Mecanismo:</b> como você chega lá (método, passo a passo, ferramenta).','<b>Prova:</b> depoimentos reais, antes e depois autorizados, sua própria história.','<b>Preço:</b> o valor e as formas de pagamento.','<b>Bônus:</b> algo extra que remove uma objeção (modelo pronto, checklist, aula tira-dúvidas).','<b>Garantia:</b> prazo para pedir o dinheiro de volta.'])+
+  '<h2>Como definir o preço</h2>'+
+  '<p>Parta de três números: o valor do resultado para o cliente, o preço de alternativas parecidas e o que sobra para você depois das taxas. Use a aba Calculadora para ver o valor líquido por venda antes de fixar o preço.</p>'+
+  tip('Preço de lançamento','<p>Um preço menor para os primeiros compradores, com data para acabar, é honesto e eficaz. Avise que o preço vai subir e suba de verdade.</p>')+
+  '<h2>Garantia de 7 dias</h2>'+
+  '<p>Compras feitas pela internet dão ao consumidor o direito de arrependimento em até 7 dias (Código de Defesa do Consumidor, art. 49). As plataformas já trabalham com esse prazo. Trate o reembolso como parte do negócio: responda rápido e sem atrito, porque isso protege sua reputação.</p>'+
+  '<h2>Checklist da oferta pronta</h2>'+
+  ul(['Nome do produto e promessa em uma frase.','Lista do que o cliente recebe, item por item.','Preço, parcelamento e preço de lançamento.','1 bônus que ataca a maior objeção.','Texto da garantia.','Canal de suporte (e-mail ou WhatsApp) e prazo de resposta.']),
+  quiz:[
+   {q:'O direito de arrependimento em compras online é de quantos dias?', o:['3 dias','7 dias','30 dias'], a:1, why:'O art. 49 do CDC garante 7 dias para compras fora do estabelecimento comercial.'},
+   {q:'Qual bônus é mais útil?', o:['Um que remove uma dúvida comum de quem está para comprar','Qualquer coisa só para parecer que vale mais','Um que depende de você estar online todo dia'], a:0, why:'O bônus serve para reduzir uma objeção, não para encher a lista.'}
+  ],
+  act:'Escreva a oferta completa em 6 linhas, uma para cada peça.'
+},
+{ id:'m4', t:'Cakto e Kiwify na prática', d:'Taxas, prazos, passo a passo e comparação.', time:'30 min',
+  lead:'As duas plataformas cuidam do checkout, do pagamento e da entrega. O que muda para você é custo, prazo de recebimento, suporte e como cada uma atrai afiliados.',
+  body:
+  '<h2>O que a plataforma faz por você</h2>'+
+  ul(['Página de checkout com Pix, cartão e boleto.','Entrega automática do e-book ou acesso à área de membros.','Cobrança, reembolso e recuperação de venda abandonada.','Programa de afiliados e cupons.','Integração com pixel de anúncios e ferramentas de e-mail.'])+
+  '<h2>Taxas e prazos (conferidos em outubro de 2026)</h2>'+
+  tbl(['Item','Cakto','Kiwify'],[
+    ['Mensalidade','Nenhuma','Nenhuma'],
+    ['Taxa por venda no cartão','4,99% + R$ 2,49 (mais 2% quando há autenticação 3DS)','8,99% + R$ 2,49'],
+    ['Taxa por venda no Pix','0% + R$ 2,49','8,99% + R$ 2,49'],
+    ['Taxa no boleto','4,99% + R$ 2,49','8,99% + R$ 2,49'],
+    ['Liberação no cartão','Até 15 dias','15 dias (reserva de segurança de 4% por 30 dias no prazo padrão)'],
+    ['Liberação no Pix','D+1','2 dias'],
+    ['Saque','R$ 4,59 em um comparativo de julho de 2026; confira no painel','R$ 3,67 por saque via Pix, sem valor mínimo']
+  ])+
+  '<p class="fine">Taxas e prazos mudam e podem ser negociados com volume. Confira sempre na página oficial de cada plataforma antes de decidir. Fontes: comparativos de mercado e páginas de ajuda consultados em outubro de 2026.</p>'+
+  '<h2>Exemplo com R$ 100</h2>'+
+  tbl(['Cenário','Taxa','Você recebe'],[
+    ['Cakto, Pix','R$ 2,49','R$ 97,51'],
+    ['Cakto, cartão','R$ 7,48','R$ 92,52'],
+    ['Kiwify, qualquer meio','R$ 11,48','R$ 88,52']
+  ])+
+  '<h2>Passo a passo para publicar o primeiro produto</h2>'+
+  ol(['Crie a conta com CPF ou CNPJ e conclua a verificação de identidade.','Cadastre a conta bancária ou a chave Pix no mesmo CPF ou CNPJ da conta.','Crie o produto: nome, descrição, imagem de capa, preço.','Envie o arquivo ou monte a área de membros com as aulas.','Configure o checkout: formas de pagamento, parcelamento, texto de garantia e e-mail de suporte.','Ative o pixel de anúncios se for usar tráfego pago (módulo 12).','Defina a política de afiliados: aberta, com aprovação ou desativada, e a comissão.','Faça uma compra de teste com um preço baixo ou cupom e confira se o acesso chega.','Publique e guarde o link do checkout.'])+
+  '<h2>Qual escolher</h2>'+
+  ul(['Se a maior parte das suas vendas será no Pix, a taxa da Cakto é menor.','Se precisa receber rápido para reinvestir em anúncio, compare os prazos de cartão e Pix das duas.','Se depende de afiliados, veja qual plataforma tem mais produtores e afiliados ativos no seu nicho.','Hotmart, Eduzz, Ticto e Greenn também existem. A escolha da plataforma pesa menos que a qualidade da oferta e do tráfego.'])+
+  tip('Dica','<p>Você pode começar numa plataforma e migrar depois. Não gaste uma semana comparando. Publique, venda e ajuste.</p>'),
+  quiz:[
+   {q:'Um produto de R$ 100 vendido no Pix na Cakto. Quanto sobra, pela taxa 0% + R$ 2,49?', o:['R$ 97,51','R$ 92,52','R$ 88,52'], a:0, why:'100 menos 2,49 dá 97,51.'},
+   {q:'O mesmo produto na Kiwify (8,99% + R$ 2,49). Quanto sobra?', o:['R$ 91,01','R$ 88,52','R$ 97,51'], a:1, why:'8,99% de 100 é 8,99. Somando 2,49, a taxa é 11,48 e sobram 88,52.'},
+   {q:'Antes de divulgar o link, qual passo evita dor de cabeça?', o:['Pedir reembolso','Fazer uma compra de teste e conferir a entrega','Ativar todos os bônus'], a:1, why:'O teste mostra se o acesso, o e-mail e o checkout estão funcionando.'}
+  ],
+  act:'Crie a conta na plataforma escolhida e publique um produto de teste com preço baixo.'
+},
+{ id:'m5', t:'Página de vendas e checkout', d:'Estrutura que explica, convence e converte.', time:'20 min',
+  lead:'A página responde, na ordem certa, as dúvidas de quem está decidindo. Ela pode ser simples, feita no Canva ou numa página da própria plataforma.',
+  body:
+  '<h2>Estrutura sugerida</h2>'+
+  ol(['<b>Título:</b> a promessa em uma frase.','<b>Subtítulo:</b> para quem é e em quanto tempo.','<b>Problema:</b> descreva a situação do cliente com as palavras dele.','<b>Solução:</b> o produto e o método.','<b>O que está incluído:</b> lista item por item.','<b>Prova:</b> depoimentos reais e sua história.','<b>Bônus</b> e <b>garantia</b>.','<b>Preço</b> e botão de compra.','<b>Perguntas frequentes:</b> acesso, prazo, suporte, reembolso.','<b>Botão final</b> repetido.'])+
+  '<h2>Exemplo de título</h2>'+
+  '<div class="formula">Organize sua rotina de estudos em 7 dias, com um plano de 30 minutos por dia.</div>'+
+  '<h2>Checkout que converte</h2>'+
+  ul(['Poucos campos e nenhuma distração.','Pix em destaque, porque costuma ser o meio mais usado no Brasil.','Parcelamento visível quando o preço é maior.','Order bump: uma oferta extra de baixo preço marcada com um clique (por exemplo, o pacote de modelos).','E-mail de suporte e texto da garantia ao lado do botão.'])+
+  warn('Prova social só se for real','<p>Não invente depoimentos, números de alunos ou prints. Além de enganar, isso pode gerar denúncia e bloqueio da conta. Se ainda não tem depoimentos, entregue o produto a 3 a 5 pessoas e peça feedback honesto.</p>'),
+  quiz:[
+   {q:'O que vem logo depois do título na página de vendas?', o:['Para quem é e em quanto tempo','O preço, sem contexto','Os termos de uso'], a:0, why:'O visitante precisa saber logo se aquilo é para ele.'},
+   {q:'O que é um order bump?', o:['Um reembolso automático','Uma oferta extra, de baixo preço, adicionada com um clique no checkout','Um tipo de anúncio'], a:1, why:'Ele aumenta o valor da compra sem exigir uma nova página.'}
+  ],
+  act:'Escreva o título, o subtítulo e a lista do que está incluído. Mostre para alguém do público e pergunte o que ficou confuso.'
+},
+{ id:'m6', t:'Marketing digital orgânico', d:'Perfil, conteúdo, WhatsApp e rotina.', time:'25 min',
+  lead:'Sem verba para anúncio, você vende com atenção e confiança. Isso se constrói com conteúdo útil e conversa direta.',
+  body:
+  '<h2>Prepare o perfil</h2>'+
+  ul(['Foto clara e nome que diga o assunto.','Bio com a frase da promessa: quem você ajuda e como.','Um único link, para a página de vendas ou para o WhatsApp.','Destaques com: quem sou, resultados reais, perguntas frequentes e como comprar.'])+
+  '<h2>Três tipos de conteúdo</h2>'+
+  tbl(['Tipo','Objetivo','Exemplo'],[
+    ['Educar','Mostrar que você sabe','3 erros de quem estuda sem plano'],
+    ['Provar','Gerar confiança','Resultado de um aluno, com autorização'],
+    ['Vender','Convidar para comprar','Hoje abre a pré-venda do guia, comente QUERO']
+  ])+
+  '<p>Uma proporção possível é publicar mais conteúdo que educa e prova do que conteúdo que vende, e ajustar conforme a resposta.</p>'+
+  '<h2>Formatos e canais</h2>'+
+  ul(['<b>Vídeos curtos</b> (Reels, TikTok, Shorts): alcance de quem não te segue.','<b>Stories com caixinha de perguntas:</b> relacionamento e ideias de conteúdo.','<b>WhatsApp Business:</b> catálogo, mensagens automáticas e lista de transmissão para quem pediu para receber.','<b>Grupos e comunidades</b> do seu assunto: ajude de verdade antes de divulgar, e respeite as regras do grupo.'])+
+  '<h2>Rotina de 30 minutos por dia</h2>'+
+  ol(['5 minutos: responder comentários e mensagens.','15 minutos: gravar ou escrever um conteúdo.','10 minutos: falar com 3 pessoas que demonstraram interesse.'])+
+  tip('Chamada para ação com palavra-chave','<p>Peça um comentário com uma palavra ("QUERO", "GUIA") e responda no direct com o link. Isso gera conversa e mostra quem está interessado.</p>'),
+  quiz:[
+   {q:'Qual é a função do conteúdo que prova?', o:['Fazer a pessoa clicar em qualquer coisa','Gerar confiança com resultados e histórias reais','Substituir o produto'], a:1, why:'Prova reduz o risco percebido de comprar de alguém novo.'},
+   {q:'Antes de divulgar em um grupo, o ideal é:', o:['Colar o link em todas as conversas','Ler as regras e ajudar com conteúdo útil','Criar vários perfis'], a:1, why:'Spam derruba sua reputação e pode banir você do grupo.'}
+  ],
+  act:'Publique 3 conteúdos nesta semana (um de cada tipo) e envie mensagem para 10 pessoas que já demonstraram interesse no assunto.'
+},
+{ id:'m7', t:'Tráfego pago do zero', d:'Métricas, custo por venda e primeiro teste.', time:'30 min',
+  lead:'Anúncio compra atenção. Só vale a pena quando o custo para gerar uma venda é menor que o que sobra dela.',
+  body:
+  '<h2>Quando começar</h2>'+
+  '<p>Depois que a oferta já vendeu de forma orgânica e você entende o que o cliente responde. Anúncio em cima de oferta fraca só acelera o prejuízo.</p>'+
+  '<h2>Siglas que você vai ver</h2>'+
+  tbl(['Sigla','Significa','Para que serve'],[
+    ['CPM','Custo por mil impressões','Quanto custa aparecer'],
+    ['CPC','Custo por clique','Quanto custa trazer uma visita'],
+    ['CTR','Taxa de cliques','Quanto o anúncio chama atenção'],
+    ['Conversão','Visitas que viram venda','Qualidade da página e da oferta'],
+    ['CPA','Custo por aquisição','Quanto você gastou para fazer uma venda'],
+    ['ROAS','Retorno sobre o gasto em anúncio','Receita dividida pelo investimento']
+  ])+
+  '<h2>As duas contas que decidem tudo</h2>'+
+  '<div class="formula">CPA = CPC ÷ taxa de conversão<br>Lucro por venda = valor líquido − comissões − CPA</div>'+
+  '<p>Exemplo: CPC de R$ 0,80 e conversão de 2% dão CPA de R$ 40. Se o produto custa R$ 97 e sobram R$ 90 depois da taxa, o lucro por venda é R$ 50. Se o produto custa R$ 27 e sobram R$ 24, cada venda dá prejuízo de R$ 16. Teste os seus números na aba Calculadora.</p>'+
+  '<h2>Primeiro teste</h2>'+
+  ol(['Instale o pixel da Meta na plataforma de vendas e confira se o evento de compra é registrado.','Crie 2 ou 3 anúncios com ideias diferentes: dor, resultado, história.','Use um orçamento pequeno por dia, que você aceite perder, por 3 a 5 dias.','Não mexa no anúncio todo dia. Dê tempo para o sistema aprender.','Mantenha o que gerou clique e venda, pause o resto e repita.'])+
+  warn('Regras dos anúncios','<p>As plataformas de anúncio proíbem promessas de ganho garantido, antes e depois enganosos e afirmações de saúde sem respaldo. Leia as políticas antes de investir, porque conta bloqueada atrapalha muito.</p>'),
+  quiz:[
+   {q:'CPC de R$ 1,00 e conversão de 2%. Qual é o CPA?', o:['R$ 2','R$ 20','R$ 50'], a:2, why:'CPA = CPC ÷ conversão = 1 ÷ 0,02 = R$ 50.'},
+   {q:'Quando o anúncio compensa?', o:['Quando o CPA é menor que o valor líquido da venda','Quando recebe muitos cliques','Quando o criativo é bonito'], a:0, why:'Cliques não pagam as contas. O que importa é o custo por venda em relação ao que sobra dela.'}
+  ],
+  act:'Use a Calculadora para descobrir qual é o CPA máximo que o seu produto aguenta.'
+},
+{ id:'m8', t:'Vender como afiliado', d:'Escolher produto, divulgar e não cair em enrascada.', time:'20 min',
+  lead:'Se você ainda não tem produto, a afiliação ensina como funciona uma venda completa, com risco menor.',
+  body:
+  '<h2>Como funciona</h2>'+
+  '<p>Você se cadastra no programa de afiliados do produto, recebe um link único e ganha a comissão quando alguém compra por ele. O produtor define o percentual e as regras. A plataforma registra a venda e paga.</p>'+
+  '<h2>Como escolher um produto</h2>'+
+  ul(['Compre ou peça acesso e veja se entrega o que promete.','Veja a nota e as avaliações dos compradores e a política de reembolso.','Confira a página de vendas: clara, sem promessas absurdas.','Compare a comissão, o prazo de pagamento e se existe material de divulgação.','Prefira um produto do seu assunto, sobre o qual você consegue falar com verdade.'])+
+  '<h2>Como divulgar</h2>'+
+  ul(['Tutorial: mostre como resolver um problema e indique o produto como atalho.','Review honesto, com pontos fortes e limites.','Comparativo entre duas opções.','Resposta a perguntas frequentes do seu público.'])+
+  warn('Transparência','<p>Avise que o link é de afiliado. Não envie mensagens em massa para quem não pediu, não crie depoimentos falsos e não prometa resultado que o produto não garante.</p>'),
+  quiz:[
+   {q:'O que o afiliado recebe?', o:['O preço total do produto','Uma comissão sobre as vendas feitas pelo seu link','Uma mensalidade da plataforma'], a:1, why:'A comissão é um percentual definido pelo produtor.'},
+   {q:'Qual atitude é correta ao divulgar um link de afiliado?', o:['Esconder que é afiliado','Avisar que é link de afiliado e falar só do que você conhece','Prometer ganhos'], a:1, why:'Transparência protege a confiança e atende às regras das redes.'}
+  ],
+  act:'Liste 3 produtos do seu nicho e compare comissão, reputação e qualidade da página.'
+},
+{ id:'m9', t:'Apps e ferramentas', d:'O que usar para criar, vender, medir e organizar.', time:'20 min',
+  lead:'Você não precisa de tudo. Comece com poucas ferramentas e adicione quando sentir a dor que cada uma resolve.',
+  body:
+  '<h2>Mapa de ferramentas</h2>'+
+  tbl(['Função','Ferramentas comuns','Para que usar'],[
+    ['Criar conteúdo','Canva, CapCut, Google Docs, Notion','Capas, vídeos curtos, e-books, modelos'],
+    ['Vender','Cakto, Kiwify, Hotmart, Eduzz','Checkout, entrega, afiliados'],
+    ['Atender','WhatsApp Business, e-mail','Catálogo, respostas rápidas, suporte'],
+    ['Divulgar','Instagram, TikTok, YouTube, Meta Business Suite','Alcance, agendamento, anúncios'],
+    ['Medir','Pixel da Meta, Google Analytics, links com UTM','Saber de onde vêm as vendas'],
+    ['Organizar','Planilhas, Notion, Google Agenda','Calendário de conteúdo e lista de contatos'],
+    ['Apoio com IA','Claude e outros assistentes','Ideias, roteiros, rascunho de textos, respostas a dúvidas']
+  ])+
+  '<h2>Kit mínimo para a primeira venda</h2>'+
+  ul(['Uma plataforma de vendas.','WhatsApp Business.','Canva para a capa e a página.','Seu celular para gravar vídeos.','Uma planilha com contatos, status da conversa e resultado.'])+
+  '<h2>Usando IA com critério</h2>'+
+  '<p>A IA acelera rascunhos de roteiro, títulos, FAQ e e-mails. Revise tudo, troque exemplos genéricos pela sua experiência e não publique números ou depoimentos que ela inventar. O que dá confiança ao público é a sua voz e a sua prova.</p>'+
+  tip('Links com UTM','<p>Acrescente ao link um rótulo de origem, como utm_source=instagram. Assim a plataforma ou o Analytics mostra qual canal gerou a venda.</p>'),
+  quiz:[
+   {q:'Qual é o kit mínimo para começar?', o:['Dez ferramentas pagas','Plataforma de vendas, WhatsApp Business, Canva e uma planilha','Só um site próprio com programação'], a:1, why:'O começo pede poucos recursos e muita conversa com o público.'},
+   {q:'Para que servem links com UTM?', o:['Para saber de onde veio cada venda','Para esconder o link','Para evitar reembolsos'], a:0, why:'O rótulo identifica o canal de origem do clique.'}
+  ],
+  act:'Monte o seu kit mínimo e crie a planilha de contatos com colunas: nome, origem, status, data do próximo contato.'
+},
+{ id:'m10', t:'Pagamentos, impostos e regras', d:'Recebimento, CPF e CNPJ, consumidor e privacidade.', time:'20 min',
+  lead:'Organização legal e financeira não precisa travar o começo, mas precisa estar no radar desde a primeira venda.',
+  body:
+  '<h2>Como o dinheiro chega</h2>'+
+  ul(['A venda aprovada entra como saldo pendente e vira disponível no prazo da plataforma.','Você solicita o saque para a conta ou a chave Pix registrada no seu CPF ou CNPJ.','Pode haver taxa de saque e reserva de segurança. Confira no painel.','Guarde os relatórios de vendas: eles servem para o imposto e para o contador.'])+
+  '<h2>CPF, MEI ou CNPJ</h2>'+
+  '<p>Muita gente começa como pessoa física. Conforme o faturamento cresce, pode ser necessário formalizar a atividade. O MEI tem limite anual de faturamento e uma lista de atividades permitidas, que mudam com o tempo. Procure um contador para escolher o enquadramento e saber como emitir nota fiscal e declarar a renda.</p>'+
+  '<h2>Regras do consumidor</h2>'+
+  ul(['Direito de arrependimento de 7 dias nas compras online.','Informações claras sobre o que está incluído, o prazo de acesso e o canal de suporte.','Propaganda verdadeira: o resultado prometido precisa ser realista e comprovável.'])+
+  '<h2>Dados pessoais (LGPD)</h2>'+
+  ul(['Peça autorização antes de enviar e-mails e mensagens de marketing.','Tenha uma política de privacidade simples e um jeito de a pessoa pedir para sair da lista.','Guarde só os dados de que precisa e proteja planilhas com informações dos clientes.'])+
+  '<h2>Direitos autorais</h2>'+
+  '<p>Venda apenas conteúdo seu ou com licença de revenda por escrito. Usar material de terceiros sem autorização pode gerar derrubada do produto e processo, mesmo que esteja circulando por aí.</p>'+
+  warn('Aviso','<p>Este módulo é uma orientação geral e não substitui um contador ou advogado. Regras e limites mudam, então confirme com um profissional e com as fontes oficiais.</p>'),
+  quiz:[
+   {q:'Qual material você pode vender?', o:['Curso copiado de outro produtor','Conteúdo seu ou com licença de revenda por escrito','Qualquer arquivo encontrado em grupos'], a:1, why:'Vender conteúdo sem autorização viola direitos autorais.'},
+   {q:'Antes de enviar mensagens de marketing por WhatsApp ou e-mail, você deve:', o:['Comprar uma lista de contatos','Ter autorização de quem recebe e permitir que saia da lista','Enviar de madrugada'], a:1, why:'Consentimento e opção de sair são a base da LGPD aplicada ao marketing.'}
+  ],
+  act:'Marque uma conversa de 30 minutos com um contador para tratar de enquadramento, nota fiscal e imposto de renda.'
+},
+{ id:'m11', t:'Depois da primeira venda', d:'Entrega, suporte, depoimentos e próximos passos.', time:'15 min',
+  lead:'A primeira venda prova que alguém pagou. O que você faz nos dias seguintes decide se vem a segunda.',
+  body:
+  '<h2>Cuide do primeiro cliente</h2>'+
+  ol(['Agradeça e confirme que o acesso chegou.','Pergunte se ficou alguma dúvida nos primeiros passos.','Peça feedback depois que a pessoa usar o conteúdo.','Peça autorização para usar o depoimento e o nome.'])+
+  '<h2>Meça e ajuste</h2>'+
+  ul(['De onde veio a venda? Anote o canal.','Quantas pessoas viram a oferta e quantas compraram?','Quais perguntas se repetem? Transforme em FAQ e em conteúdo.','Houve reembolso? Pergunte o motivo e corrija a causa.'])+
+  '<h2>Próximos passos</h2>'+
+  ul(['Repetir o que funcionou: mesmo canal, mesma oferta, nova rodada.','Criar um order bump ou um segundo produto complementar.','Abrir programa de afiliados para quem já gostou.','Só então testar tráfego pago, com as contas do módulo 12.'])+
+  tip('Rotina semanal','<p>Toda semana, abra a planilha de vendas, anote números, escolha uma coisa para melhorar e execute. Melhorar um ponto por vez dá resultado mais claro.</p>'),
+  quiz:[
+   {q:'Qual ação ajuda mais a vender de novo?', o:['Sumir depois da venda','Entregar bem, dar suporte e pedir depoimento autorizado','Aumentar o preço sem avisar'], a:1, why:'Cliente bem atendido gera prova social e compra de novo.'},
+   {q:'Quando testar tráfego pago?', o:['Antes de ter oferta','Depois de vender organicamente e conhecer os números','Nunca'], a:1, why:'Os números das vendas orgânicas mostram se o anúncio pode dar lucro.'}
+  ],
+  act:'Anote por escrito as 3 perguntas que seu primeiro cliente fez e transforme em um conteúdo.'
+}
+];
+
+/* ---------- módulos adicionais ---------- */
+var EXTRA = [
+{ id:'m18', t:'Ganhar fácil: o que é verdade', d:'Atalhos que funcionam e promessas que são armadilha.', time:'15 min',
+  lead:'Existe jeito simples de começar. Não existe dinheiro garantido. Este módulo separa uma coisa da outra.',
+  body:
+  '<h2>O que costuma ser verdade</h2>'+
+  ul(['Vender para quem já conhece você é mais rápido do que atrair desconhecidos.','Um produto simples e específico sai mais rápido do que um curso enorme.','Afiliação elimina a etapa de produzir o conteúdo.','Reaproveitar o que você já tem (modelos, planilhas, aulas, textos) reduz o tempo de criação.','Pré-venda valida a ideia e ajuda a financiar a produção.'])+
+  '<h2>A conta por trás de qualquer venda</h2>'+
+  '<div class="formula">Resultado = pessoas que veem a oferta × conversão × valor líquido por venda</div>'+
+  '<p>Exemplo de conta, não promessa: 200 pessoas veem a oferta, 3% compram (6 vendas) e cada venda deixa R$ 44,51 no Pix. O total é cerca de R$ 267. Para aumentar o resultado, você precisa de mais pessoas vendo, melhor conversão ou maior valor por venda. Não há quarta alavanca.</p>'+
+  '<h2>Promessas que devem acender o alerta</h2>'+
+  tbl(['Promessa','O que costuma estar por trás','Como checar'],[
+    ['"Ganhe R$ 500 por dia sem aparecer"','Print de saldo isolado e nenhum método explicado','Peça o passo a passo e o prazo médio de quem começou do zero'],
+    ['"Método secreto"','Conteúdo comum com embalagem de mistério','Procure o mesmo assunto gratuito em fontes conhecidas'],
+    ['"Vagas acabando" que nunca acabam','Escassez falsa','Volte à página em outro dia'],
+    ['"Pague uma taxa para liberar seus ganhos"','Golpe','Dinheiro de venda real nunca depende de pagamento antecipado'],
+    ['"Quanto mais gente você recruta, mais ganha"','Modelo de pirâmide','Veja se a renda vem de vender produto ou de recrutar']
+  ])+
+  warn('Pirâmide financeira','<p>Esquemas em que o ganho vem de recrutar pessoas, e não da venda de um produto real, podem configurar crime contra a economia popular. Se algo assim chegar até você, não participe e não divulgue.</p>')+
+  '<h2>Como ganhar com menos atrito</h2>'+
+  ol(['Comece pelas pessoas que já falam com você.','Venda uma coisa só, para um público só.','Faça pré-venda antes de produzir.','Use afiliação para aprender sem criar produto.','Converse em X1 com quem demonstrou interesse.','Anote os números e melhore um ponto por semana.']),
+  quiz:[
+   {q:'Qual item NÃO é uma forma de aumentar o resultado de vendas?', o:['Mais pessoas vendo a oferta','Melhor conversão da página','Pagar uma taxa para "liberar" ganhos'], a:2, why:'Taxa para liberar ganhos é sinal clássico de golpe. O resultado vem de alcance, conversão e valor por venda.'},
+   {q:'Um esquema paga mais a quem recruta do que a quem vende produto. Isso é:', o:['Marketing de afiliados normal','Sinal de pirâmide','Programa de fidelidade'], a:1, why:'Quando a renda depende de recrutar e não de vender, é sinal de pirâmide.'}
+  ],
+  act:'Liste 3 promessas de ganho fácil que você já viu e aponte o sinal de alerta em cada uma.'
+},
+{ id:'m12', t:'Como ter ideias de produtos', d:'Fontes, matriz de ideias e teste rápido.', time:'20 min',
+  lead:'Boas ideias aparecem quando você procura problemas reais. Aqui estão lugares para procurar e um filtro para escolher.',
+  body:
+  '<h2>Onde encontrar ideias</h2>'+
+  ul(['<b>O que você já resolveu:</b> um problema que custou tempo ou dinheiro e que você superou.','<b>Perguntas que você recebe:</b> mensagens, comentários, conversas no trabalho.','<b>Avaliações de produtos parecidos:</b> leia as de 3 estrelas, que mostram o que faltou.','<b>Buscas no Google:</b> sugestões de busca e a caixa de perguntas relacionadas mostram dúvidas reais.','<b>Grupos e comunidades:</b> o que se repete nas postagens de dúvida.','<b>Datas e ciclos:</b> volta às aulas, provas e concursos, festas, declaração de imposto, férias.','<b>Seu trabalho:</b> processos, modelos e planilhas que você usa e que outros pagariam para ter prontos.'])+
+  '<h2>Matriz de ideias</h2>'+
+  '<p>Combine três colunas e veja quais linhas fazem sentido.</p>'+
+  tbl(['Quem tem o problema','Resultado desejado','Formato'],[
+    ['Estudantes de concurso','Estudar com plano semanal','Planilha mais guia em PDF'],
+    ['Donas de salão','Preencher a agenda','Pacote de modelos de posts'],
+    ['Quem vai viajar','Se virar em inglês no básico','Minicurso de 5 aulas'],
+    ['Quem trabalha em casa','Organizar o dia','Desafio de 7 dias em grupo'],
+    ['Pequenos negócios','Controlar o caixa','Planilha de fluxo de caixa']
+  ])+
+  '<h2>Cinco perguntas para filtrar</h2>'+
+  ol(['Alguém já paga por algo parecido?','Consigo falar com 10 pessoas desse público esta semana?','Consigo entregar a primeira versão em até 2 semanas?','O resultado pode ser medido ou visto?','Tenho experiência ou credibilidade para ensinar isso?'])+
+  tip('Usando IA','<p>Peça 30 ideias de produtos para um público específico e filtre com as cinco perguntas. Depois valide com conversas de verdade. A IA gera opções; quem confirma que existe demanda são as pessoas.</p>'),
+  quiz:[
+   {q:'Por que ler avaliações de 3 estrelas de produtos parecidos?', o:['Elas mostram o que faltou e o que irritou os compradores','Elas são sempre falsas','Elas dão desconto'], a:0, why:'Avaliações medianas costumam apontar lacunas que o seu produto pode preencher.'},
+   {q:'Depois de gerar ideias com IA, o próximo passo é:', o:['Produzir tudo de imediato','Filtrar e validar com pessoas do público','Publicar o anúncio'], a:1, why:'A IA sugere. Só conversas e pré-venda mostram se alguém compra.'}
+  ],
+  act:'Gere 20 ideias em 20 minutos, aplique as cinco perguntas e escolha 3 para testar com o público.'
+},
+{ id:'m13', t:'Como convencer alguém a usar seu produto', d:'Persuasão honesta, objeções e primeira vitória do cliente.', time:'20 min',
+  lead:'Convencer é ajudar a pessoa a decidir com clareza. E, depois da compra, fazer com que ela realmente use o que comprou.',
+  body:
+  '<h2>Cinco coisas que ajudam alguém a decidir</h2>'+
+  ol(['<b>Entender a situação dela</b> antes de falar do produto.','<b>Mostrar o resultado</b> em termos concretos.','<b>Reduzir o risco:</b> garantia, prova, amostra gratuita.','<b>Provar</b> com casos reais parecidos com o dela.','<b>Deixar o próximo passo claro:</b> link, preço, o que acontece depois.'])+
+  '<h2>Respostas às objeções mais comuns</h2>'+
+  tbl(['Objeção','Como responder'],[
+    ['"Está caro"','Compare com o custo de continuar com o problema, mostre o que está incluído e o parcelamento.'],
+    ['"Não tenho tempo"','Mostre o tempo mínimo por dia e uma primeira vitória rápida.'],
+    ['"Não sei se funciona para mim"','Apresente casos parecidos e a garantia de 7 dias.'],
+    ['"Vou pensar"','Pergunte com respeito: o que falta para você decidir?'],
+    ['"Já tentei outras coisas"','Explique o que é diferente no seu método e onde as outras opções costumam falhar.']
+  ])+
+  '<h2>Gatilhos que são honestos</h2>'+
+  ul(['<b>Prova social:</b> depoimentos reais e autorizados.','<b>Escassez:</b> vagas realmente limitadas ou data de encerramento real.','<b>Autoridade:</b> sua experiência verdadeira, mostrada com fatos.','<b>Reciprocidade:</b> conteúdo gratuito útil antes de pedir a venda.'])+
+  warn('O que evitar','<p>Contagem regressiva falsa, depoimento inventado, medo exagerado e pressão sobre quem diz que não tem condição de pagar. Isso gera reembolso, reclamação e dano à sua reputação.</p>')+
+  '<h2>Fazer a pessoa usar o produto</h2>'+
+  '<p>Cliente que não usa pede reembolso e não indica. Planeje a primeira vitória em até 24 horas:</p>'+
+  ul(['Mensagem de boas-vindas com o primeiro passo.','Vídeo curto de 3 minutos mostrando por onde começar.','Checklist de 3 tarefas pequenas.','Um lembrete no dia seguinte perguntando se conseguiu acessar.']),
+  quiz:[
+   {q:'Qual é a primeira coisa a fazer numa conversa de venda?', o:['Mandar o link de pagamento','Entender a situação da pessoa','Dar desconto'], a:1, why:'Sem entender o problema dela, você não consegue mostrar como o produto ajuda.'},
+   {q:'Qual escassez é honesta?', o:['Contagem regressiva que reinicia sozinha','Vagas limitadas que de fato se encerram','"Última unidade" de um arquivo digital'], a:1, why:'Escassez só funciona quando é verdadeira, e a falsa vira reclamação.'}
+  ],
+  act:'Escreva as 5 objeções mais prováveis do seu público e responda cada uma em duas frases.'
+},
+{ id:'m14', t:'Como divulgar', d:'Canais, calendário de 7 dias e parcerias.', time:'25 min',
+  lead:'Divulgar é pôr a oferta na frente de gente que tem o problema. Comece perto de você e vá ampliando.',
+  body:
+  '<h2>Três círculos de divulgação</h2>'+
+  tbl(['Círculo','Quem','Como falar'],[
+    ['1. Quem já conhece você','Contatos, clientes antigos, seguidores que interagem','Conversa individual e status do WhatsApp'],
+    ['2. Seu público','Seguidores em geral, lista de transmissão','Conteúdo e convites com chamada para ação'],
+    ['3. Desconhecidos','Quem nunca ouviu falar de você','Vídeos curtos, parcerias, busca, anúncios']
+  ])+
+  '<h2>Canais e quando usar</h2>'+
+  tbl(['Canal','Quando usar','Cuidado'],[
+    ['WhatsApp (status, lista, comunidade)','Primeiras vendas e lançamentos','Envie só para quem aceitou receber'],
+    ['Instagram (stories, Reels)','Relacionamento e prova','Consistência pesa mais que perfeição'],
+    ['TikTok e Shorts','Alcance fora do seu círculo','Prefira um tema por vídeo'],
+    ['YouTube','Conteúdo que continua trazendo gente','Demora mais para dar resultado'],
+    ['Pinterest e Google','Assuntos que as pessoas pesquisam','Exige títulos claros'],
+    ['Grupos e comunidades','Dúvidas do seu tema','Leia as regras antes de divulgar'],
+    ['Parcerias e lives','Ganhar acesso ao público de outra pessoa','Combine por escrito o que cada um faz'],
+    ['Afiliados','Ampliar a divulgação sem pagar por clique','Comissão paga só quando vende'],
+    ['E-mail','Lista própria','Peça consentimento e dê opção de sair'],
+    ['Anúncios pagos','Depois de vender organicamente','Calcule o CPA antes']
+  ])+
+  '<h2>Calendário de lançamento de 7 dias</h2>'+
+  ol(['Dia 1: conteúdo que mostra o problema.','Dia 2: sua história e por que criou o produto.','Dia 3: conteúdo útil que ensina uma parte do método.','Dia 4: abertura da venda com preço de lançamento.','Dia 5: prova, depoimentos e resposta às dúvidas.','Dia 6: objeções e perguntas frequentes.','Dia 7: últimas horas do preço de lançamento.'])+
+  '<h2>Mensagem de convite para a lista</h2>'+
+  '<div class="formula">Oi, [nome]! Montei um guia de [resultado] para [público], porque vi que muita gente tem dificuldade com [problema]. Posso te mandar os detalhes?</div>'+
+  '<p>Deixe a pessoa responder antes de mandar o link. Isso gera conversa e evita parecer propaganda em massa.</p>'+
+  '<h2>O que medir</h2>'+
+  ul(['Visualizações e alcance de cada conteúdo.','Cliques no link.','Conversas iniciadas.','Vendas por canal (use links com UTM).'])+
+  '<p>Compare os canais pela venda, não pela curtida.</p>',
+  quiz:[
+   {q:'Por onde começar a divulgar?', o:['Anúncios em público frio','Quem já conhece você e demonstra interesse','Grupos aleatórios'], a:1, why:'O círculo mais próximo converte mais rápido e ensina como o público responde.'},
+   {q:'Qual métrica compara melhor os canais?', o:['Curtidas','Vendas por canal','Número de seguidores'], a:1, why:'Curtidas não pagam as contas. Venda por canal mostra onde investir tempo.'}
+  ],
+  act:'Escolha 3 canais, monte o calendário de 7 dias e escreva a mensagem de convite com as suas palavras.'
+},
+{ id:'m15', t:'X1: venda em conversa individual', d:'Roteiro de conversa, follow-up e organização.', time:'25 min',
+  lead:'X1 é a conversa um a um, no direct ou no WhatsApp, com alguém que já demonstrou interesse. Funciona porque você responde às dúvidas exatas daquela pessoa.',
+  body:
+  '<h2>Quando usar</h2>'+
+  ul(['Quando a pessoa comentou, respondeu um story ou pediu informações.','Em produtos de ticket maior, que geram mais dúvidas.','Na pré-venda e no lançamento.'])+
+  '<h2>Roteiro em 6 passos</h2>'+
+  ol(['<b>Abrir com contexto:</b> diga por que está falando com a pessoa.','<b>Perguntar:</b> 2 ou 3 perguntas sobre a situação e o objetivo dela.','<b>Resumir:</b> repita com suas palavras o que entendeu.','<b>Conectar:</b> mostre como o produto resolve o que ela contou.','<b>Convidar:</b> preço, formas de pagamento e link.','<b>Acompanhar:</b> volte a falar se não houver resposta.'])+
+  '<h2>Exemplo de conversa</h2>'+
+  '<div class="formula">Você: Oi, Ana! Vi que você respondeu meu story sobre rotina de estudos. Quer me contar o que mais te atrapalha hoje?<br>Ana: Não consigo manter constância.<br>Você: Entendi. Quanto tempo você tem por dia, mais ou menos?<br>Ana: Umas 2 horas.<br>Você: Com 2 horas dá para montar um plano semanal simples. Foi para isso que criei o guia. Posso te explicar como funciona?</div>'+
+  '<h2>Follow-up que não incomoda</h2>'+
+  ul(['Depois de 1 dia: responda uma dúvida que ela tinha.','Depois de 3 dias: envie um conteúdo útil ou um depoimento real.','Depois de 7 dias: avise que o preço de lançamento está acabando, se for verdade.','Depois disso, pare. Não insista.'])+
+  warn('Regras de ouro','<p>Fale só com quem interagiu ou pediu. Não copie o mesmo texto para todos. Respeite horários. Se a pessoa disser que não quer, agradeça e encerre.</p>')+
+  '<h2>Organize numa planilha</h2>'+
+  tbl(['Nome','Origem','Dor','Status','Próximo contato'],[
+    ['Ana','Story','Constância','Em conversa','Amanhã, 10h'],
+    ['Bruno','Comentário','Falta de método','Comprou','Pedir feedback em 7 dias']
+  ])+
+  '<p class="fine">Linhas de exemplo. Conte conversas iniciadas e vendas fechadas para descobrir a sua taxa de conversão em X1.</p>',
+  quiz:[
+   {q:'Qual é o segundo passo do roteiro de X1?', o:['Enviar o preço','Perguntar sobre a situação e o objetivo da pessoa','Pedir indicação'], a:1, why:'As perguntas mostram o que a pessoa precisa e permitem conectar o produto.'},
+   {q:'A pessoa disse que não quer. O que fazer?', o:['Insistir até aceitar','Agradecer e encerrar com educação','Enviar o link toda semana'], a:1, why:'Respeitar o "não" protege sua reputação e deixa a porta aberta.'}
+  ],
+  act:'Monte a planilha de X1 e converse com 10 pessoas que já demonstraram interesse, usando o roteiro.'
+},
+{ id:'m16', t:'Bot de vendas', d:'Fluxo, canais, regras e quando passar para você.', time:'25 min',
+  lead:'Um bot de vendas é um atendimento automático que responde dúvidas e leva a pessoa até o link, em WhatsApp, Instagram ou Telegram. Ele cuida do repetitivo, e você entra nas conversas que precisam de uma pessoa.',
+  body:
+  '<h2>O que o bot faz e o que fica com você</h2>'+
+  tbl(['O bot cuida de','Você cuida de'],[
+    ['Boas-vindas e menu de opções','Dúvidas fora do roteiro'],
+    ['Perguntas frequentes (preço, prazo, acesso)','Objeções e negociação'],
+    ['Enviar o link de compra','Reclamação e reembolso'],
+    ['Lembrar quem não comprou','Clientes de ticket maior']
+  ])+
+  '<h2>Fluxo básico</h2>'+
+  ol(['Boas-vindas: diga que é um atendimento automático.','Menu: conhecer o produto, ver preço, tirar dúvidas, falar com uma pessoa.','Duas perguntas: o que a pessoa procura e para quando.','Oferta: resumo em poucas linhas e link de compra.','Lembrete: uma mensagem depois de 1 dia, se houver autorização.','Transferência: qualquer pedido de ajuda humana chega até você.'])+
+  '<h2>Exemplo de mensagens</h2>'+
+  '<div class="formula">Olá! Eu sou o assistente automático do [nome]. Posso ajudar com:<br>1) Conhecer o guia<br>2) Preço e formas de pagamento<br>3) Dúvidas frequentes<br>4) Falar com uma pessoa<br>Responda com o número da opção.</div>'+
+  '<h2>Por onde começar</h2>'+
+  tbl(['Canal','Como começar','Observação'],[
+    ['WhatsApp Business (aplicativo)','Mensagem de saudação, mensagem de ausência, respostas rápidas, etiquetas e catálogo','Gratuito e suficiente para as primeiras vendas'],
+    ['WhatsApp Business Platform (API oficial)','Contratar um provedor oficial para montar o fluxo','Exige mensagens-modelo aprovadas fora da janela de 24 horas de atendimento'],
+    ['Instagram','Respostas automáticas a comentários e mensagens por ferramentas que usam a API oficial da Meta','Siga as políticas da Meta'],
+    ['Telegram','Bots oficiais criados com o BotFather','Simples de configurar']
+  ])+
+  warn('Evite ferramentas não oficiais','<p>Programas de disparo em massa ou que simulam o WhatsApp podem levar ao banimento do número e violam as regras da plataforma. Use só recursos oficiais e fale com quem aceitou receber.</p>')+
+  '<h2>Bot com IA</h2>'+
+  '<p>Um assistente com IA responde melhor, mas precisa de limites. Dê a ele uma lista de perguntas e respostas e instruções claras:</p>'+
+  '<div class="formula">Você atende clientes do [produto]. Responda só com base nas informações abaixo. Se não souber, diga que vai chamar uma pessoa. Nunca invente preço, prazo, garantia ou resultado. Tom: simpático e direto.</div>'+
+  '<h2>Métricas</h2>'+
+  ul(['Conversas iniciadas.','Quantas chegam ao link.','Vendas atribuídas ao bot.','Quantas pediram atendimento humano.','Perguntas que o bot não soube responder (viram novos itens do FAQ).']),
+  quiz:[
+   {q:'O que o bot deve fazer quando a pessoa pede ajuda humana?', o:['Ignorar','Passar a conversa para você','Repetir o menu'], a:1, why:'A transferência para uma pessoa evita frustração e perda de venda.'},
+   {q:'Qual prática coloca seu número em risco?', o:['Usar a API oficial','Usar ferramenta não oficial de disparo em massa','Responder a quem escreveu'], a:1, why:'Disparo em massa por ferramenta não oficial viola as regras e pode banir o número.'}
+  ],
+  act:'Escreva o fluxo do seu bot em uma folha: mensagem de boas-vindas, menu, 5 perguntas frequentes com respostas e o momento da transferência.'
+},
+{ id:'m17', t:'Automatização de vendas', d:'O que automatizar, gatilhos, e-mails e integrações.', time:'25 min',
+  lead:'Automatizar é deixar o computador fazer o que se repete. Isso libera seu tempo para conversar com quem está decidindo.',
+  body:
+  '<h2>O que automatizar e o que não</h2>'+
+  ul(['Automatize: entrega, lembretes, recuperação de venda, registro de dados, pedidos de feedback.','Mantenha humano: negociação, dúvidas delicadas, reclamação, primeiro contato com cliente de ticket alto.'])+
+  '<h2>Mapa de automações</h2>'+
+  tbl(['Gatilho','Automação','Onde fazer'],[
+    ['Compra aprovada','Acesso e e-mail de boas-vindas','Plataforma de vendas'],
+    ['Checkout abandonado','Mensagem de recuperação','Recurso da plataforma, quando disponível'],
+    ['Pix gerado e não pago','Lembrete de pagamento','Plataforma ou ferramenta de mensagens'],
+    ['Entrou na lista de espera','Sequência de e-mails','Ferramenta de e-mail marketing'],
+    ['Nova venda','Linha na planilha ou no CRM','Webhook com Zapier, Make ou n8n'],
+    ['7 dias após a compra','Pedido de feedback e depoimento','E-mail ou mensagem agendada'],
+    ['Reembolso','Pergunta sobre o motivo','Mensagem manual ou automática']
+  ])+
+  '<h2>Webhook em uma frase</h2>'+
+  '<p>É um aviso que a plataforma envia para outra ferramenta quando algo acontece, como uma venda aprovada. Zapier, Make e n8n recebem esse aviso e executam ações, como registrar numa planilha ou mandar uma mensagem. Confira no painel da sua plataforma quais integrações e webhooks ela oferece.</p>'+
+  '<h2>Sequência de 5 e-mails para a lista de espera</h2>'+
+  ol(['Boas-vindas e o que a pessoa vai receber.','Conteúdo útil que resolve um pedaço do problema.','Sua história e o porquê do produto.','Prova e respostas às dúvidas comuns.','Abertura da venda e prazo do preço de lançamento.'])+
+  warn('Regras do e-mail e das mensagens','<p>Só envie para quem autorizou, identifique o remetente e inclua um jeito simples de sair da lista. Evite horários inconvenientes.</p>')+
+  '<h2>Ordem para automatizar</h2>'+
+  ol(['Entrega e boas-vindas.','Recuperação de venda abandonada.','Pós-venda e pedido de feedback.','Sequência de e-mails para a lista.','Registro das vendas na planilha ou no CRM.'])+
+  tip('Regra prática','<p>Só automatize um processo depois de fazer à mão umas 10 vezes. Assim você sabe o que funciona e o que dizer.</p>'),
+  quiz:[
+   {q:'Qual é a primeira automação a configurar?', o:['Sequência de 20 e-mails','Entrega e boas-vindas após a compra','Disparo em massa'], a:1, why:'Entregar o acesso certo e rápido é a base, e a plataforma já faz boa parte.'},
+   {q:'O que é um webhook?', o:['Um aviso automático enviado quando algo acontece, como uma venda','Um tipo de anúncio','Um cupom'], a:0, why:'Ele conecta a plataforma de vendas a outras ferramentas.'}
+  ],
+  act:'Desenhe, em papel, o caminho do cliente do primeiro contato até o pós-venda e marque 3 pontos para automatizar.'
+},
+{ id:'m19', t:'Duas formas de buscar renda', d:'Afiliado ou e-book próprio: vantagens, desvantagens e como decidir.', time:'20 min',
+  lead:'Você pode começar divulgando o produto de outra pessoa, criando o seu ou fazendo as duas coisas. Cada forma cobra um preço diferente em tempo, controle e risco.',
+  body:
+  '<h2>Forma 1: divulgar com link (afiliado)</h2>'+
+  '<p>Você recebe um link próprio e ganha uma comissão quando alguém compra por ele.</p>'+
+  '<h3 style="margin:14px 0 6px">Vantagens</h3>'+
+  ul(['Não precisa criar produto.','Dá para começar mais rápido.','Você aprende como uma venda completa funciona, do clique ao pagamento.','O risco financeiro é menor.'])+
+  '<h3 style="margin:14px 0 6px">Desvantagens</h3>'+
+  ul(['Você fica só com uma parte do valor (a comissão).','Depende da sua divulgação para existir venda.','Produto, preço, suporte e regras são de outra pessoa e podem mudar.','Sua reputação fica ligada a um produto que você não controla.'])+
+  '<h2>Forma 2: criar e vender o seu e-book</h2>'+
+  '<p>Você cria um produto digital com a sua marca, vende por um checkout próprio e cuida da entrega.</p>'+
+  '<h3 style="margin:14px 0 6px">Vantagens</h3>'+
+  ul(['Produto, preço e marca são seus.','Depois das taxas, sobra uma parte maior de cada venda.','O mesmo e-book pode ser vendido várias vezes.','Você constrói relacionamento direto com quem compra.'])+
+  '<h3 style="margin:14px 0 6px">Desvantagens</h3>'+
+  ul(['Dá mais trabalho: criar, revisar, diagramar, entregar e dar suporte.','Leva mais tempo até a primeira venda.','Você responde pela qualidade, pelo reembolso e pelas regras.','Se a ideia não for validada, o esforço pode não voltar.'])+
+  '<h2>Comparativo</h2>'+
+  tbl(['Critério','Afiliado','E-book próprio'],[
+    ['Tempo para começar a divulgar','Curto','Médio'],
+    ['Trabalho de criação','Nenhum','Alto'],
+    ['Quanto sobra por venda','Comissão','Preço menos taxa da plataforma'],
+    ['Controle de preço e oferta','Do produtor','Seu'],
+    ['Suporte ao cliente','Do produtor','Seu'],
+    ['Risco de dinheiro','Baixo','Baixo a médio (tempo investido)'],
+    ['Marca própria','Não','Sim']
+  ])+
+  '<h2>Guia de decisão</h2>'+
+  ol(['Preciso começar a divulgar esta semana? Se sim, a forma 1 é o caminho mais curto.','Tenho experiência ou conhecimento que outras pessoas querem aprender? Se sim, a forma 2 tem base.','Tenho tempo para escrever e dar suporte? Se não, comece pela forma 1.','Quero construir algo meu a longo prazo? Se sim, a forma 2 entra no plano.','Consigo fazer as duas? Divulgue um produto enquanto escreve o seu.'])+
+  tip('Estratégia dos dois caminhos','<p>Muita gente começa divulgando como afiliado para aprender a vender e conversar com o público, enquanto cria o próprio e-book com base nas dúvidas que aparecem. Assim o tempo de espera vira aprendizado.</p>')+
+  '<h2>Erros comuns</h2>'+
+  tbl(['Forma','Erro','Como evitar'],[
+    ['Afiliado','Indicar um produto que você não conhece','Compre ou peça acesso e use antes de divulgar'],
+    ['Afiliado','Escolher só pela comissão alta','Veja reputação, reembolsos e qualidade da página'],
+    ['Afiliado','Mandar o link em massa','Fale com quem pediu e avise que é link de afiliado'],
+    ['E-book','Querer cobrir um assunto inteiro','Resolva um problema específico em poucos capítulos'],
+    ['E-book','Produzir antes de validar','Converse com o público e abra pré-venda'],
+    ['E-book','Não testar compra e entrega','Faça uma compra de teste antes de divulgar']
+  ])+
+  warn('Orientações éticas','<p>Avise quando o link for de afiliado. Não invente depoimentos, números ou prints. Não prometa resultado, renda ou prazo que ninguém pode garantir. Não copie o e-book de outra pessoa.</p>')+
+  '<h2>Checklist para escolher</h2>'+
+  ul(['Respondi as cinco perguntas do guia de decisão.','Escrevi qual forma vou usar primeiro e por quê.','Se for afiliado, listei 3 produtos candidatos.','Se for e-book, escrevi a frase da promessa (módulo 3).']),
+  quiz:[
+   {q:'Qual é uma desvantagem real do caminho de afiliado?', o:['Exige criar um produto do zero','Você ganha só uma parte do valor e depende da sua divulgação','Não é possível divulgar nas redes'], a:1, why:'A comissão é uma parte do preço, e sem divulgação não há venda.'},
+   {q:'Qual é uma vantagem do e-book próprio?', o:['Não dá trabalho nenhum','Produto, preço e marca são seus','A primeira venda é imediata'], a:1, why:'Ter produto próprio dá controle, mas exige criar, entregar e dar suporte.'}
+  ],
+  act:'Responda por escrito as cinco perguntas do guia de decisão e anote a forma que você vai usar primeiro.'
+},
+{ id:'m20', t:'Criar seu e-book em 8 passos', d:'Da ideia ao checkout, com modelo de oferta e prompts para IA.', time:'30 min',
+  lead:'Um e-book bom é curto, específico e útil logo na primeira página. Aqui está um caminho de 8 passos para sair da ideia e chegar ao link de compra.',
+  body:
+  '<h2>Estrutura recomendada</h2>'+
+  ol(['Capa com título e promessa.','Apresentação curta: para quem é e como usar.','5 a 8 capítulos, cada um com uma ideia, um exemplo e uma atividade.','Checklist final de ação.','Próximos passos e canal de contato.'])+
+  '<h2>Os 8 passos</h2>'+
+  ol(['<b>Tema e público:</b> um problema específico de uma pessoa específica (módulo 3).','<b>Promessa e título:</b> o resultado em uma frase clara.','<b>Sumário:</b> liste os capítulos na ordem em que a pessoa precisa deles.','<b>Rascunho:</b> escreva rápido, um capítulo por vez, sem polir.','<b>Revisão:</b> leia em voz alta, corte o que repete e confira cada exemplo.','<b>Diagramação:</b> Canva ou Google Docs, fonte legível, capa limpa, exportar em PDF.','<b>Checkout e entrega:</b> publique na Cakto ou na Kiwify (módulo 6) e anexe o PDF.','<b>Teste e lançamento:</b> compra de teste, depois o calendário do módulo 10.'])+
+  '<h2>Modelo de oferta</h2>'+
+  tbl(['Peça','O que escrever','Exemplo'],[
+    ['Título','Nome claro do e-book','Rotina de estudos em 7 dias'],
+    ['Promessa','Resultado, público e prazo','Monte um plano de 30 minutos por dia, mesmo trabalhando fora'],
+    ['Descrição','O que está incluído, item por item','Guia em PDF, planilha semanal e checklist'],
+    ['Preço','Valor e preço de lançamento','R$ 47 no lançamento, depois R$ 67'],
+    ['Bônus','Algo que remove uma objeção','Modelo de agenda pronto para imprimir']
+  ])+
+  '<h2>Prompts para IA (rascunho, não texto final)</h2>'+
+  '<div class="formula">Sou [profissão ou experiência] e vou criar um e-book para [público] resolver [problema]. Sugira um sumário com 6 capítulos, na ordem em que a pessoa precisa, com uma frase explicando cada um.</div>'+
+  '<div class="formula">Escreva um rascunho do capítulo [nome] com: uma explicação simples, um exemplo do dia a dia e uma atividade de 10 minutos. Linguagem direta, sem promessas de resultado.</div>'+
+  '<div class="formula">Revise o texto abaixo: corte repetições, simplifique frases longas e marque qualquer afirmação que precise de fonte.</div>'+
+  warn('Use a IA com critério','<p>Troque os exemplos genéricos pela sua experiência, confira todo dado e nunca publique números, depoimentos ou fontes inventados. O que torna o e-book seu é a sua voz e o que você viveu.</p>')+
+  '<h2>Checklist do e-book pronto</h2>'+
+  ul(['Título e promessa em uma frase.','Sumário com 5 a 8 capítulos.','Cada capítulo com exemplo e atividade.','Revisão de ortografia e de dados.','Capa e PDF exportado e aberto no celular.','Checkout configurado e compra de teste feita.','Página de vendas ou texto de oferta pronto (módulo 7).']),
+  quiz:[
+   {q:'Qual é o jeito mais seguro de escrever o rascunho?', o:['Um capítulo por vez, sem tentar polir na primeira passada','Tudo de uma vez, já perfeito','Copiar capítulos de outros e-books'], a:0, why:'Rascunhar rápido destrava o texto e a revisão vem depois. Copiar viola direitos autorais.'},
+   {q:'Antes de divulgar o e-book, qual passo evita problemas?', o:['Fazer uma compra de teste e conferir a entrega','Aumentar o preço','Pedir ao cliente que escolha o formato'], a:0, why:'O teste mostra se o checkout, o e-mail e o PDF estão funcionando.'}
+  ],
+  act:'Escreva o título, a promessa e o sumário com 6 capítulos do seu e-book.'
+},
+{ id:'m21', t:'Pesquisa, planejamento e roteiros', d:'Entender o público, planejar a semana e escrever conteúdo que prende.', time:'25 min',
+  lead:'Antes de publicar, descubra o que o seu público quer ouvir. Depois, transforme isso em uma semana planejada e em roteiros simples de gravar.',
+  body:
+  '<h2>Pesquisa em 30 minutos</h2>'+
+  ol(['Escolha 3 perfis do seu assunto e veja quais conteúdos geram mais comentários.','Anote 10 perguntas ou reclamações que o público faz, com as palavras que ele usa.','Veja o que se repete: esses são os temas de conteúdo e as ideias de oferta.','Anote o que os perfis ainda não explicam bem. Aí pode estar o seu espaço.'])+
+  '<p class="fine">Use os perfis como referência de formato e assunto, nunca para copiar textos ou vídeos.</p>'+
+  '<h2>Planejamento da semana</h2>'+
+  tbl(['Dia','Tipo','Ideia'],[
+    ['Segunda','Educa','3 erros comuns sobre o seu assunto'],
+    ['Quarta','Prova','Seu processo ou um resultado real, com autorização'],
+    ['Sexta','Convida','Um convite para conversar ou conhecer a oferta']
+  ])+
+  '<p>Três conteúdos por semana, com um tema por conteúdo, já são suficientes para começar. Grave vários de uma vez e agende.</p>'+
+  '<h2>Roteiro de vídeo curto</h2>'+
+  ol(['<b>Gancho (primeiros 3 segundos):</b> uma pergunta ou frase que mostra o problema.','<b>Conteúdo:</b> uma dica, um passo ou um erro, explicado com um exemplo.','<b>Chamada para ação:</b> peça um comentário com uma palavra, um salvamento ou uma mensagem no direct.'])+
+  '<div class="formula">Gancho: Você posta todo dia e ninguém comenta?<br>Conteúdo: O erro mais comum é falar de você e não do problema do cliente. Troque a primeira frase por uma pergunta que ele faria.<br>Chamada: Comenta ROTA que eu te mando o modelo.</div>'+
+  '<h2>Primeiras publicações</h2>'+
+  ul(['Poste primeiro o que educa, para mostrar que você sabe do assunto.','Responda todos os comentários e mensagens nas primeiras horas.','Anote qual conteúdo gerou mais conversa.','Não espere perfeição: publicar três vezes ensina mais que ensaiar uma vez.'])+
+  tip('Roteiro com IA','<p>Peça 5 ganchos para cada tema e escolha os que soam como você. Edite o texto com as suas palavras antes de gravar.</p>')+
+  warn('Sem promessa de alcance','<p>Ninguém controla o alcance de um vídeo. Controle o que depende de você: constância, clareza e resposta ao público.</p>'),
+  quiz:[
+   {q:'O que é o gancho de um vídeo?', o:['Os primeiros segundos que mostram o problema e prendem a atenção','O link na bio','O nome do perfil'], a:0, why:'Quem não se interessa nos primeiros segundos costuma sair.'},
+   {q:'Para que serve a pesquisa de público?', o:['Para copiar os perfis maiores','Para descobrir as dúvidas reais e as palavras que o público usa','Para escolher o horário de postagem'], a:1, why:'As perguntas repetidas viram temas de conteúdo e ideias de oferta.'}
+  ],
+  act:'Faça a pesquisa de 30 minutos, monte a semana de 3 conteúdos e escreva 1 roteiro com gancho, conteúdo e chamada.'
+},
+{ id:'m22', t:'Resultados e plano dos próximos 30 dias', d:'O que medir, o que ajustar e como manter a rotina.', time:'20 min',
+  lead:'No Dia 17 a rota termina, mas a rotina continua. Aqui você aprende a ler seus números, decidir o que manter e montar as próximas quatro semanas.',
+  body:
+  '<h2>O que acompanhar</h2>'+
+  tbl(['Etapa','Número','O que mostra'],[
+    ['Atenção','Visualizações e alcance','Se o conteúdo chega às pessoas'],
+    ['Interesse','Comentários, salvamentos, respostas nos stories','Se o assunto interessa'],
+    ['Conversa','Conversas iniciadas no direct','Quantas pessoas pediram mais informações'],
+    ['Venda','Cliques no link e compras','Se a oferta e a conversa convertem']
+  ])+
+  '<p>Registre toda semana numa planilha. Com poucos dados já dá para perceber padrões.</p>'+
+  '<h2>Revisão semanal em 4 perguntas</h2>'+
+  ol(['O que gerou mais conversa?','O que não teve resposta nenhuma?','Quais dúvidas e objeções apareceram?','Qual é a única coisa que vou melhorar na próxima semana?'])+
+  '<h2>Manter, ajustar ou cortar</h2>'+
+  ul(['<b>Manter:</b> o que gerou conversa ou venda.','<b>Ajustar:</b> o que chamou atenção, mas não levou à conversa (mude o gancho ou a chamada).','<b>Cortar:</b> o que não teve resposta depois de algumas tentativas.'])+
+  '<h2>Plano de 30 dias</h2>'+
+  tbl(['Semana','Foco','Entregas'],[
+    ['1','Manter a rotina','3 conteúdos, 10 conversas, registro dos números'],
+    ['2','Repetir o que funcionou','Mais 3 conteúdos do tipo que teve resposta, 10 conversas'],
+    ['3','Aprofundar conversas','Retomar quem demonstrou interesse e tratar objeções'],
+    ['4','Analisar e decidir','Somar os números, escolher o que manter e planejar o próximo mês']
+  ])+
+  '<h2>Plano de continuidade</h2>'+
+  ul(['Reserve o mesmo horário todos os dias.','Escolha um dia da semana para a revisão.','Mantenha a planilha atualizada.','Defina uma meta pequena por semana, como conversas iniciadas, e não só vendas.','Volte aos módulos de acordo com o seu gargalo: atenção, conversa ou venda.'])+
+  warn('Expectativa realista','<p>Os resultados dependem da sua dedicação, da oferta, do público e da constância. Se após algumas semanas não houver conversa, revise a promessa e o público antes de aumentar o esforço.</p>'),
+  quiz:[
+   {q:'O que fazer com um conteúdo que chamou atenção, mas não gerou conversa?', o:['Cortar na hora','Ajustar o gancho ou a chamada para ação e testar de novo','Pagar anúncio sem mudar nada'], a:1, why:'Atenção sem conversa indica que a chamada ou a oferta precisa de ajuste.'},
+   {q:'Qual meta semanal é mais útil no começo?', o:['Viralizar','Número de conversas iniciadas','Número de seguidores'], a:1, why:'Conversas são o passo que mais se aproxima da venda e dependem de você.'}
+  ],
+  act:'Monte a planilha de números e escreva a meta de cada uma das 4 semanas.'
+}
+
+];
+var ORDER = ['m1','m18','m2','m12','m3','m4','m5','m13','m6','m14','m15','m7','m8','m16','m17','m9','m10','m11','m19','m20','m21','m22'];
+var ALLMODS = MODS.concat(EXTRA);
+MODS = ORDER.map(function(id){ return ALLMODS.filter(function(m){ return m.id===id; })[0]; });
+
+/* ---------- camada de explicação: resumo simples, exemplo e recapitulação ---------- */
+var EXPL = {
+ m1:{simple:'Pense numa feira. O produtor faz o produto, a plataforma é a barraca com caixa e entrega, e o afiliado é quem chama os clientes e ganha uma parte quando alguém compra. Você pode ser o dono da banca ou só quem chama a freguesia.',
+  learn:['Quem participa de uma venda digital e como cada um ganha','A diferença entre vender o seu produto e vender como afiliado','Qual caminho escolher para começar'],
+  ex:'Marina é manicure e quer vender um guia de cuidados com as unhas. Ela é a produtora. Uma amiga que tem muitos seguidores divulga o guia com um link especial e ganha comissão por cada compra. A plataforma recebe o pagamento, libera o PDF para a cliente e fica com uma taxa.',
+  recap:['Produto digital é o que chega pela internet, sem frete.','Produtor cria, afiliado divulga, plataforma cobra e entrega.','A primeira venda costuma vir de quem já conhece você.']},
+ m18:{simple:'Vender na internet é uma conta de três números: quantas pessoas veem a oferta, quantas compram e quanto sobra em cada venda. "Ganhar fácil" quase sempre esconde que um desses números é inventado.',
+  learn:['A conta que explica o resultado de qualquer venda','Como reconhecer promessa exagerada e golpe','O que realmente deixa o começo mais simples'],
+  ex:'Se 200 pessoas veem sua oferta e 3 em cada 100 compram, são 6 vendas. Cada venda de R$ 47 no Pix na Cakto deixa R$ 44,51. Total aproximado: R$ 267. Se alguém promete R$ 500 por dia sem mostrar essa conta, desconfie.',
+  recap:['Resultado = pessoas × conversão × valor por venda.','Pagar para "liberar ganhos" é sinal de golpe.','Renda que vem de recrutar pessoas, e não de vender produto, é sinal de pirâmide.']},
+ m2:{simple:'Um produto digital nasce de um problema que alguém tem. Se você consegue dizer quem é a pessoa, o que ela quer alcançar e em quanto tempo, já tem o começo de uma ideia que vende.',
+  learn:['Como montar a frase da promessa','Onde buscar ideias e como testar sem gastar semanas','Qual formato é mais simples para começar'],
+  ex:'Ideia vaga: "curso de inglês". Ideia específica: "Ajudo profissionais de atendimento a responder clientes estrangeiros em inglês simples em 14 dias". A segunda diz para quem é, o resultado e o prazo.',
+  recap:['Quanto mais específica a promessa, mais fácil vender.','Valide com conversa e enquete antes de produzir.','Comece com e-book, planilha ou minicurso.']},
+ m12:{simple:'Ideias não surgem do nada. Elas aparecem nas perguntas que as pessoas fazem, nas reclamações sobre produtos parecidos e nas coisas que você já resolveu na sua vida.',
+  learn:['Sete lugares onde ideias aparecem','Como cruzar público, resultado e formato','Cinco perguntas para escolher a melhor ideia'],
+  ex:'Você trabalha com atendimento e recebe sempre a mesma pergunta: "como respondo reclamação sem brigar?". Isso pode virar um pacote de 20 respostas prontas. A dúvida repetida já é a pesquisa de mercado.',
+  recap:['Procure problemas reais, não ideias bonitas.','A IA ajuda a listar opções, mas só pessoas confirmam demanda.','Filtre com as cinco perguntas e teste 3 ideias.']},
+ m3:{simple:'O produto é o que a pessoa recebe. A oferta é o pacote completo: o que está incluído, quanto custa, qual bônus vem junto e o que acontece se ela se arrepender. É a oferta que faz a pessoa decidir.',
+  learn:['As seis peças de uma oferta','Como pensar no preço','Como funciona a garantia de 7 dias'],
+  ex:'Guia de rotina de estudos por R$ 47 no lançamento (depois R$ 67), com bônus de planilha semanal e garantia de 7 dias. Cada parte responde a uma dúvida: o que recebo, quanto custo, e se não gostar?',
+  recap:['Oferta = promessa + preço + bônus + garantia.','O preço precisa deixar uma margem depois das taxas.','Reembolso rápido protege sua reputação.']},
+ m4:{simple:'Cakto e Kiwify são lojas prontas na internet. Você sobe o produto, elas cobram o cliente, entregam o acesso e pagam você depois, descontando uma taxa por venda. Não tem mensalidade.',
+  learn:['O que cada plataforma cobra e em quanto tempo paga','Como publicar o primeiro produto, passo a passo','Como escolher entre as duas'],
+  ex:'Uma venda de R$ 100. Na Cakto no Pix, a taxa é R$ 2,49 e você recebe R$ 97,51. Na Kiwify, a taxa é 8,99% + R$ 2,49, ou seja R$ 11,48, e você recebe R$ 88,52. Por isso a calculadora ajuda antes de definir o preço.',
+  recap:['Sem mensalidade: a taxa só existe quando há venda.','Pix na Cakto tem o menor custo nominal.','Sempre faça uma compra de teste antes de divulgar.']},
+ m5:{simple:'A página de vendas é a conversa que acontece quando você não está presente. Ela precisa responder, na ordem, o que a pessoa pergunta na cabeça: é para mim? funciona? quanto custa? e se eu não gostar?',
+  learn:['A ordem das partes da página','Como escrever um título claro','O que deixa o checkout mais convincente'],
+  ex:'Título ruim: "Método incrível de estudos". Título melhor: "Organize sua rotina de estudos em 7 dias, com um plano de 30 minutos por dia". O segundo diz o resultado e o prazo.',
+  recap:['Título com resultado, público e prazo.','Prova real, nunca inventada.','Pix em destaque e garantia ao lado do botão.']},
+ m13:{simple:'Convencer não é pressionar. É entender o que a pessoa precisa, mostrar como o produto resolve e tirar o medo de errar. Depois da compra, ajudar a pessoa a usar, porque quem usa recomenda.',
+  learn:['Cinco passos de uma decisão de compra','Como responder às objeções mais comuns','Como fazer o cliente ter uma primeira vitória rápida'],
+  ex:'Cliente: "está caro". Resposta: "Faz sentido olhar o preço. Ele inclui X, Y e Z, dá para pagar no Pix ou parcelar, e você tem 7 dias para pedir o dinheiro de volta se não gostar. Quer que eu explique como funciona o primeiro dia?"',
+  recap:['Primeiro ouça, depois ofereça.','Garantia e prova reduzem o risco percebido.','Planeje uma vitória em até 24 horas para o cliente.']},
+ m6:{simple:'Marketing orgânico é atrair gente sem pagar anúncio, com conteúdo e conversa. Você ensina algo útil, mostra resultados e convida para comprar. É lento no começo, mas custa só tempo.',
+  learn:['Como preparar o perfil para vender','Os três tipos de conteúdo: educar, provar e vender','Uma rotina de 30 minutos por dia'],
+  ex:'Semana de exemplo: segunda, um post com 3 erros comuns (educa); quarta, depoimento autorizado de uma cliente (prova); sexta, convite para a pré-venda com "comente QUERO" (vende).',
+  recap:['Bio clara com a promessa e um único link.','Misture conteúdo que educa, prova e vende.','Fale com 3 interessados por dia.']},
+ m14:{simple:'Divulgar é colocar a oferta na frente de quem tem o problema. Comece pelo círculo mais perto, as pessoas que já conhecem você, e só depois vá para quem nunca ouviu falar.',
+  learn:['Os três círculos de divulgação','Qual canal serve para cada objetivo','Um calendário de lançamento de 7 dias'],
+  ex:'Dia 1: post mostrando o problema. Dia 4: abre a venda com preço de lançamento. Dia 7: avisa que o preço sobe à meia-noite (só se for verdade). Entre um dia e outro, você responde dúvidas e mostra prova.',
+  recap:['Comece pelo círculo próximo.','Compare canais pela venda, não pela curtida.','Use links com UTM para saber a origem das vendas.']},
+ m15:{simple:'X1 é conversar com uma pessoa por vez, no direct ou no WhatsApp. Em vez de falar para todo mundo, você responde ao que aquela pessoa precisa. Por isso converte bem.',
+  learn:['Os 6 passos de uma conversa de venda','Como fazer follow-up sem incomodar','Como organizar os contatos'],
+  ex:'Ana respondeu seu story. Você pergunta qual é a dificuldade dela. Ela diz que falta constância. Você resume, mostra como o guia ajuda nisso e só então manda o link. Três dias depois, envia um depoimento real. Se ela não responde, você para.',
+  recap:['Pergunte antes de oferecer.','Fale só com quem demonstrou interesse.','Respeite o "não" e encerre com educação.']},
+ m7:{simple:'Anúncio é comprar atenção. Antes de começar, descubra quanto você pode gastar para conseguir uma venda sem ficar no prejuízo. Essa conta chama CPA, custo por aquisição.',
+  learn:['O significado de CPM, CPC, CTR, CPA e ROAS','Como calcular o lucro por venda com anúncio','Como fazer um primeiro teste pequeno'],
+  ex:'Cada clique custa R$ 0,80 e 2 em cada 100 visitas compram. O custo por venda é 0,80 ÷ 0,02 = R$ 40. Se sobram R$ 44,51 por venda, o lucro é só R$ 4,51. Se sobrassem R$ 24, daria prejuízo.',
+  recap:['CPA = custo por clique ÷ taxa de conversão.','Só vale anunciar quando o CPA é menor que o que sobra da venda.','Teste pequeno por 3 a 5 dias antes de aumentar.']},
+ m8:{simple:'Afiliado é quem vende o produto de outra pessoa e recebe uma parte. Você não cria nada, mas precisa ter público ou saber atrair gente. A escolha do produto decide se vai dar certo.',
+  learn:['Como funciona a comissão e o link','Como escolher um produto bom','Como divulgar com honestidade'],
+  ex:'Produto de R$ 100 com comissão de 40%: você ganha R$ 40 por venda. Se o produto tem página fraca ou muitos pedidos de reembolso, você perde tempo e reputação.',
+  recap:['Compre ou peça acesso antes de indicar.','Avise que o link é de afiliado.','Compare comissão, reputação e qualidade da página.']},
+ m16:{simple:'Bot é um atendente automático. Ele cumprimenta, responde as perguntas que se repetem e manda o link. Quando a pessoa precisa de ajuda de verdade, ele chama você.',
+  learn:['O que o bot faz e o que fica com você','Um fluxo básico de conversa','Como começar com ferramentas oficiais e como usar IA com limites'],
+  ex:'Mensagem inicial com 4 opções: conhecer o guia, preço, dúvidas, falar com uma pessoa. Quem escolhe "preço" recebe o valor e o link. Quem escolhe "falar com uma pessoa" chega a você.',
+  recap:['Comece com o WhatsApp Business do aplicativo.','Evite ferramentas não oficiais de disparo em massa.','Sempre tenha um caminho para falar com uma pessoa.']},
+ m17:{simple:'Automatizar é fazer o computador cumprir tarefas repetidas, como mandar a mensagem de boas-vindas ou lembrar quem não pagou. Assim sobra tempo para conversar com quem está decidindo.',
+  learn:['O que automatizar primeiro','O que são gatilhos e webhooks','Como montar uma sequência de e-mails'],
+  ex:'Gatilho: venda aprovada. Ações automáticas: a plataforma entrega o acesso, uma ferramenta envia o e-mail de boas-vindas e uma linha nova aparece na planilha de vendas. Você não faz nada à mão.',
+  recap:['Gatilho é o que acontece, automação é o que o sistema faz em seguida.','Comece pela entrega e pelo pós-venda.','Só automatize depois de fazer à mão umas 10 vezes.']},
+ m9:{simple:'Ferramenta é meio, não resultado. Você precisa de poucas para a primeira venda: onde vender, onde conversar, onde criar a arte e uma planilha para anotar.',
+  learn:['As categorias de ferramentas','O kit mínimo para começar','Como usar IA com critério'],
+  ex:'Kit mínimo de uma pessoa que vende planilhas: Kiwify para vender, WhatsApp Business para atender, Canva para a capa e Google Planilhas para controlar contatos. Custo próximo de zero para começar.',
+  recap:['Comece com 4 ou 5 ferramentas.','Adicione outras quando sentir a dor que resolvem.','Revise tudo que a IA escrever.']},
+ m10:{simple:'Quando o dinheiro começa a entrar, entram também as obrigações: imposto, respeito ao consumidor, proteção de dados e direitos autorais. Não precisa travar o começo, mas precisa estar no seu radar.',
+  learn:['Como o dinheiro chega até você','Quando pensar em MEI ou CNPJ','Regras de consumidor, LGPD e direitos autorais'],
+  ex:'Você vendeu 6 guias no mês. O dinheiro caiu na conta pelo Pix. Guarde os relatórios de venda e converse com um contador para saber se precisa declarar, emitir nota ou abrir MEI.',
+  recap:['Guarde relatórios das vendas.','Consumidor tem 7 dias de arrependimento.','Peça autorização antes de enviar marketing.']},
+ m11:{simple:'A primeira venda mostra que alguém acreditou em você. O que vem depois define se haverá a segunda: entrega boa, suporte rápido e um pedido de feedback.',
+  learn:['Como cuidar do primeiro cliente','O que medir e ajustar','Quais são os próximos passos'],
+  ex:'Depois da primeira compra: você agradece, confere se o acesso chegou, pergunta no dia 3 se ficou alguma dúvida e no dia 7 pede um depoimento. A resposta vira prova para a próxima venda.',
+  recap:['Entregue bem, atenda rápido e peça feedback.','Anote de onde veio cada venda.','Repita o que funcionou antes de testar novidade.']},
+ m19:{simple:'Existem dois jeitos de começar: divulgar o produto de outra pessoa e ganhar uma comissão, ou criar o seu e ficar com a venda inteira. O primeiro é mais rápido, o segundo dá mais controle. Dá para fazer os dois ao mesmo tempo.',
+  learn:['Vantagens e desvantagens de cada forma','Como comparar tempo, trabalho e controle','Como decidir com cinco perguntas'],
+  ex:'Rafael quer a primeira venda ainda neste mês. Ele divulga um produto que já usou, avisando que o link é de afiliado, e começa a escrever o próprio e-book com as dúvidas que os seguidores mandam. Assim aprende a vender enquanto cria algo dele.',
+  recap:['Afiliado: mais rápido, mas você ganha só uma parte e depende da divulgação.','E-book próprio: mais trabalho, mas produto, preço e marca são seus.','Dá para começar por uma e construir a outra em paralelo.']},
+ m20:{simple:'Um e-book que vende resolve um problema pequeno e bem definido. Você escolhe o tema, escreve o sumário, rascunha capítulo por capítulo, revisa, vira PDF, publica e testa a compra antes de divulgar.',
+  learn:['Os 8 passos do tema ao checkout','Como montar o modelo de oferta','Como usar a IA para rascunhar sem perder a sua voz'],
+  ex:'Larissa trabalha com atendimento e cria "20 respostas prontas para reclamação de cliente": 6 capítulos curtos, cada um com exemplo e atividade. Ela revisa tudo, exporta em PDF, publica na plataforma e compra o próprio e-book para testar.',
+  recap:['Um problema específico, poucos capítulos, uma ideia por capítulo.','Revise e confira dados antes de publicar.','Sempre faça uma compra de teste.']},
+ m21:{simple:'Antes de gravar qualquer vídeo, escute o que o público pergunta. Depois, planeje poucos conteúdos por semana e escreva um roteiro simples: um gancho para prender, uma dica e um convite para agir.',
+  learn:['Como pesquisar o público em 30 minutos','Como planejar uma semana com 3 conteúdos','Como escrever um roteiro com gancho, conteúdo e chamada'],
+  ex:'Você vê que três perfis recebem muitas perguntas sobre "como começar sem investir". Planeja: segunda, 3 erros de iniciantes; quarta, seu processo; sexta, convite para conversar. Cada vídeo abre com uma pergunta e fecha pedindo um comentário.',
+  recap:['As perguntas repetidas viram temas de conteúdo.','Três conteúdos por semana, um tema em cada.','Gancho, conteúdo e chamada para ação.']},
+ m22:{simple:'Olhar os números toda semana mostra onde a sua rotina trava: se ninguém vê, se veem e não conversam ou se conversam e não compram. Cada trava pede um ajuste diferente.',
+  learn:['Quais números acompanhar','Como fazer uma revisão semanal em 4 perguntas','Como montar o plano dos próximos 30 dias'],
+  ex:'Na semana 1 você tem 800 visualizações, 12 comentários e 3 conversas. Na semana 2 repete o tipo de conteúdo que gerou comentários e chama quem comentou. O número de conversas sobe para 8. Você manteve o que funcionou.',
+  recap:['Atenção, interesse, conversa e venda são etapas diferentes.','Mantenha o que gera conversa, ajuste o que chama atenção e corte o que não tem resposta.','Uma meta pequena por semana ajuda a manter a rotina.']}
+};
+
+var GLOSS = [
+ ['Afiliado','Pessoa que divulga o produto de outra e recebe comissão por venda feita pelo seu link.'],
+ ['Antecipação','Receber o dinheiro de uma venda antes do prazo normal, pagando uma taxa por isso.'],
+ ['Área de membros','Espaço protegido onde o cliente acessa as aulas ou os arquivos depois de comprar.'],
+ ['Boleto','Forma de pagamento com código ou papel. Costuma demorar mais para compensar que o Pix.'],
+ ['Bot','Atendimento automático que responde mensagens seguindo regras ou usando IA.'],
+ ['Checkout','Página onde a pessoa preenche os dados e paga.'],
+ ['Coprodutor','Sócio do produtor em parte do trabalho, com percentual combinado.'],
+ ['Comissão','Parte do valor da venda que vai para o afiliado.'],
+ ['Conversão','Porcentagem de visitantes que viram compradores. Se 100 visitam e 3 compram, é 3%.'],
+ ['CPA','Custo por aquisição: quanto você gastou em anúncio para fazer uma venda.'],
+ ['CPC','Custo por clique em um anúncio.'],
+ ['CPM','Custo por mil exibições de um anúncio.'],
+ ['CTR','Taxa de cliques: porcentagem de quem viu o anúncio e clicou.'],
+ ['Funil','Caminho da pessoa desde conhecer você até comprar: vê o conteúdo, entra em contato, recebe a oferta, compra.'],
+ ['Follow-up','Nova mensagem para quem ainda não respondeu ou não decidiu.'],
+ ['Gatilho','Algo que acontece e dispara uma ação automática, como uma venda aprovada.'],
+ ['Infoproduto','Produto de informação vendido pela internet, como curso, e-book ou mentoria.'],
+ ['Lead','Pessoa que demonstrou interesse e deixou contato.'],
+ ['LGPD','Lei Geral de Proteção de Dados: regras sobre como usar dados pessoais.'],
+ ['Order bump','Oferta extra, de baixo preço, que a pessoa adiciona com um clique no checkout.'],
+ ['Pixel','Código que registra ações no site, como compra, para otimizar anúncios.'],
+ ['Pré-venda','Venda aberta antes de o produto estar completamente pronto, para validar o interesse.'],
+ ['Produtor','Quem cria o produto e define a oferta.'],
+ ['ROAS','Retorno sobre o gasto em anúncio: receita dividida pelo valor investido.'],
+ ['Reembolso','Devolução do dinheiro ao cliente dentro do prazo de garantia.'],
+ ['Ticket','Valor médio de cada venda.'],
+ ['UTM','Rótulo colocado no link para mostrar de onde veio o clique, como o Instagram.'],
+ ['Webhook','Aviso automático que uma ferramenta envia a outra quando algo acontece.'],
+ ['X1','Conversa individual com uma pessoa, em vez de falar para um grupo.']
+];
+
+GLOSS = GLOSS.concat([
+ ['Alcance','Número de pessoas diferentes que viram um conteúdo.'],
+ ['Chamada para ação (CTA)','Frase que diz à pessoa o que fazer a seguir, como comentar, salvar ou chamar no direct.'],
+ ['Diagramação','Organização visual do texto, das imagens e da capa de um e-book ou página.'],
+ ['E-book','Livro digital, geralmente em PDF, entregue pela internet.'],
+ ['Engajamento','Interações com o conteúdo: curtidas, comentários, salvamentos, compartilhamentos e respostas.'],
+ ['Gancho','Primeiros segundos de um vídeo ou primeira frase de um texto, feitos para prender a atenção.'],
+ ['Nicho','Assunto ou público específico em que você escolhe atuar.'],
+ ['Objeção','Motivo que a pessoa dá para não comprar agora, como preço, tempo ou dúvida se funciona.'],
+ ['Prompt','Instrução escrita que você dá a uma IA para ela gerar um texto ou uma ideia.'],
+ ['Roteiro','Texto-guia de um vídeo ou conteúdo, com a ordem do que falar.'],
+ ['Sumário','Lista dos capítulos de um e-book, na ordem em que aparecem.']
+]);
+GLOSS.sort(function(a,b){ return a[0].localeCompare(b[0],'pt-BR'); });
+
+var PLAN = [
+ {d:'Dia 1', t:'Público e problema', i:['Escolher o público e o problema que vou resolver','Escrever a frase da promessa','Conversar com 3 pessoas do público']},
+ {d:'Dia 2', t:'Validação', i:['Postar uma enquete com duas ideias','Conversar com mais 2 pessoas','Escolher o formato do produto']},
+ {d:'Dia 3', t:'Oferta', i:['Definir o que está incluído','Escolher o preço de lançamento','Escrever a garantia e o canal de suporte']},
+ {d:'Dia 4', t:'Produção (parte 1)', i:['Criar o roteiro ou o sumário','Produzir o primeiro bloco do conteúdo']},
+ {d:'Dia 5', t:'Produção (parte 2)', i:['Produzir o restante do conteúdo','Criar o bônus']},
+ {d:'Dia 6', t:'Plataforma', i:['Criar a conta na Cakto ou Kiwify','Concluir a verificação e cadastrar o Pix','Criar o produto e enviar o arquivo']},
+ {d:'Dia 7', t:'Checkout e teste', i:['Configurar o checkout e a garantia','Fazer uma compra de teste','Corrigir o que falhou']},
+ {d:'Dia 8', t:'Página de vendas', i:['Escrever o título, o subtítulo e a lista do que inclui','Montar a página no Canva ou na plataforma','Pedir a 2 pessoas para ler e apontar dúvidas']},
+ {d:'Dia 9', t:'Perfil e WhatsApp', i:['Ajustar a bio e o link','Configurar o WhatsApp Business','Montar a lista de contatos interessados']},
+ {d:'Dia 10', t:'Aquecimento', i:['Publicar um conteúdo que educa','Publicar um conteúdo que prova','Enviar mensagem para 10 pessoas']},
+ {d:'Dia 11', t:'Abertura', i:['Anunciar a abertura nos stories e no WhatsApp','Responder todas as dúvidas no mesmo dia','Registrar de onde vêm os interessados']},
+ {d:'Dia 12', t:'Convites diretos', i:['Chamar em X1 quem demonstrou interesse (módulo 11)','Oferecer o preço de lançamento com data final','Anotar as objeções mais comuns']},
+ {d:'Dia 13', t:'Ajustes', i:['Atualizar a página com respostas às objeções','Publicar um conteúdo de vendas','Reenviar o convite para quem ainda não respondeu']},
+ {d:'Dia 14', t:'Fechamento', i:['Encerrar o preço de lançamento','Entregar e acompanhar os compradores','Anotar os números e decidir o próximo passo']}
+];
+
+/* ---------- rota de 17 dias ---------- */
+/* itens com 'a' valem só para quem divulga como afiliado, com 'e' só para quem cria o e-book */
+var ROTA = [
+ {cap:'Capítulo 1', name:'Preparação', range:'Dias 1 a 4', sub:'Escolher o caminho, o público e a oferta.', days:[
+  {d:'Dia 1', t:'Escolha seu caminho', mod:['m19','m1'], i:[['Ler o módulo Duas formas de buscar renda'],['Responder as 5 perguntas do guia de decisão'],['Escrever qual forma vou usar primeiro e por quê'],['Separar um caderno ou pasta para anotar tudo']]},
+  {d:'Dia 2', t:'Defina seu público', mod:['m2','m12'], i:[['Descrever quem é a pessoa que quero ajudar e qual problema ela tem'],['Conversar com 3 pessoas desse público'],['Listar onde esse público está na internet']]},
+  {d:'Dia 3', t:'Defina sua oferta', mod:['m3','m12'], i:[['Escrever a frase da promessa'],['Listar 3 produtos candidatos para divulgar','a'],['Listar 3 ideias de e-book e escolher uma','e'],['Definir o que a oferta inclui e o preço de lançamento']]},
+  {d:'Dia 4', t:'Feche a oferta e prepare as contas', mod:['m4','m3'], i:[['Fechar o produto escolhido: comparar comissão, reputação e página','a'],['Criar a conta na plataforma e concluir a verificação','e'],['Cadastrar o programa de afiliados e pegar o link','a'],['Revisar o checklist da oferta pronta']]}
+ ]},
+ {cap:'Capítulo 2', name:'Perfil digital', range:'Dias 5 a 9', sub:'Perfil, pesquisa, planejamento, roteiros e primeiras publicações.', days:[
+  {d:'Dia 5', t:'Ajuste o perfil', mod:['m6'], i:[['Escrever a bio com a promessa'],['Colocar um único link'],['Criar destaques: quem sou, perguntas e como comprar']]},
+  {d:'Dia 6', t:'Pesquise o público', mod:['m21'], i:[['Analisar 3 perfis de referência do assunto'],['Anotar 10 perguntas ou reclamações do público'],['Marcar os temas que mais se repetem']]},
+  {d:'Dia 7', t:'Planeje a semana', mod:['m21','m6'], i:[['Montar 3 conteúdos: educa, prova e convida'],['Escolher os dias e horários de publicação'],['Criar a planilha de números da semana']]},
+  {d:'Dia 8', t:'Escreva roteiros', mod:['m21'], i:[['Escrever 3 roteiros com gancho, conteúdo e chamada'],['Gravar ou preparar o primeiro conteúdo']]},
+  {d:'Dia 9', t:'Primeiras publicações', mod:['m21','m14'], i:[['Publicar o primeiro conteúdo'],['Responder todos os comentários e mensagens'],['Anotar o que gerou mais conversa']]}
+ ]},
+ {cap:'Capítulo 3', name:'Conversas e resultados', range:'Dias 10 a 14', sub:'Conversar com interessados, usar links, tratar objeções e acompanhar números.', days:[
+  {d:'Dia 10', t:'Converse com interessados', mod:['m15'], i:[['Montar a planilha de conversas'],['Conversar com 10 pessoas que demonstraram interesse'],['Usar o roteiro de 6 passos']]},
+  {d:'Dia 11', t:'Organize seus links', mod:['m9','m14'], i:[['Colocar o link correto na bio e nas conversas'],['Criar links com UTM por canal'],['Avisar que o link é de afiliado','a'],['Fazer uma compra de teste do checkout','e']]},
+  {d:'Dia 12', t:'Trate as objeções', mod:['m13'], i:[['Listar as 5 objeções mais prováveis'],['Escrever uma resposta honesta para cada uma'],['Anotar objeções novas que aparecerem']]},
+  {d:'Dia 13', t:'Acompanhe os resultados', mod:['m22'], i:[['Preencher a planilha com alcance, conversas e cliques'],['Fazer a revisão semanal em 4 perguntas']]},
+  {d:'Dia 14', t:'Comece a produção', mod:['m20','m8'], i:[['Escrever o sumário e o primeiro capítulo do e-book','e'],['Criar 3 conteúdos de review ou tutorial do produto','a'],['Registrar as dúvidas que o público mandou']]}
+ ]},
+ {cap:'Capítulo 4', name:'Finalização', range:'Dias 15 a 17', sub:'Finalizar, aperfeiçoar e planejar o próximo mês.', days:[
+  {d:'Dia 15', t:'Finalize', mod:['m20','m5'], i:[['Terminar, revisar e diagramar o e-book','e'],['Publicar o e-book e fazer a compra de teste','e'],['Publicar a série de conteúdos do produto escolhido','a'],['Escrever o texto da oferta ou a página de vendas']]},
+  {d:'Dia 16', t:'Aperfeiçoe as estratégias', mod:['m22','m7'], i:[['Separar o que gerou conversa, o que chamou atenção e o que ficou sem resposta'],['Decidir o que manter, ajustar e cortar'],['Responder as dúvidas e objeções que apareceram']]},
+  {d:'Dia 17', t:'Monte os próximos 30 dias', mod:['m22'], i:[['Escrever a meta de cada uma das 4 semanas'],['Escolher o dia da revisão semanal'],['Decidir se vou seguir uma forma ou as duas']]}
+ ]},
+ {cap:'Capítulo 5', name:'Continuidade', range:'Próximos 30 dias', sub:'Rotina, plano de continuidade e próximos passos.', days:[
+  {d:'Semana 1', t:'Manter a rotina', mod:['m22'], i:[['3 conteúdos publicados'],['10 conversas'],['Números registrados']]},
+  {d:'Semana 2', t:'Repetir o que funcionou', mod:['m22'], i:[['Mais 3 conteúdos do tipo que teve resposta'],['10 conversas'],['Ajustar a chamada para ação']]},
+  {d:'Semana 3', t:'Aprofundar conversas', mod:['m15','m13'], i:[['Retomar quem demonstrou interesse'],['Tratar objeções com as respostas escritas'],['Pedir feedback de quem já comprou']]},
+  {d:'Semana 4', t:'Analisar e decidir', mod:['m22','m11'], i:[['Somar os números do mês'],['Escolher o que manter e o que cortar'],['Planejar o próximo mês']]}
+ ]}
+];
+function pathOk(it){ return !it[1] || S.path==='both' || it[1]===S.path; }
+function modLink(id){ var i=MODS.findIndex(function(m){return m.id===id;}); return '<a href="#'+id+'">Módulo '+(i+1)+': '+MODS[i].t+'</a>'; }
+function rotaCounts(){
+  var tot=0, done=0, per=[];
+  ROTA.forEach(function(c,ci){
+    var t=0, d=0;
+    c.days.forEach(function(dy,di){ dy.i.forEach(function(it,ii){ if(!pathOk(it)) return; t++; if(S.rota['r'+ci+'-'+di+'-'+ii]) d++; }); });
+    per.push([t,d]); tot+=t; done+=d;
+  });
+  return {tot:tot, done:done, per:per};
+}
+
+/* ---------- estado ---------- */
+var KEY = 'pvd-curso-v1';
+var S = {done:{}, quiz:{}, plan:{}, rota:{}, path:'both', calc:{price:47, aff:0, cost:0, cpc:0.8, conv:2}};
+try{ var raw = localStorage.getItem(KEY); if(raw){ var p = JSON.parse(raw); S.done=p.done||{}; S.quiz=p.quiz||{}; S.plan=p.plan||{}; S.rota=p.rota||{}; S.path=p.path||'both'; S.calc=Object.assign(S.calc,p.calc||{}); } }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+var app = document.getElementById('app');
+
+/* ---------- vistas ---------- */
+function doneCount(){ return MODS.filter(function(m){return S.done[m.id];}).length; }
+
+function viewHome(){
+  var n = doneCount(), pct = Math.round(n/MODS.length*100);
+  var ex = 47, cx = taxa(ex, PLATS.cakto_pix), kw = taxa(ex, PLATS.kiwify);
+  var h = '<section class="hero"><div>'+
+    '<div class="eyebrow">Curso prático em '+MODS.length+' módulos</div>'+
+    '<h1 style="margin-top:10px">Da ideia à primeira venda digital</h1>'+
+    '<p class="lead">Escolha o produto, monte a oferta, publique na Cakto ou na Kiwify, divulgue, venda em X1, monte um bot e automatizações e entenda quando o tráfego pago compensa. Com a Rota de 17 dias, calculadora de taxas e plano de 14 dias.</p>'+
+    '<div class="progress"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div><span class="mono fine">'+n+'/'+MODS.length+' módulos</span></div>'+
+    '</div>'+
+    '<div class="notif" aria-label="Exemplo de venda aprovada"><div class="head"><span class="eyebrow">Venda aprovada</span><span class="pill">exemplo</span></div>'+
+    '<div class="fine">Produto de '+brl(ex)+' pago no Pix</div>'+
+    '<div class="row"><span>Você recebe na Cakto</span><b>'+brl(ex-cx)+'</b></div>'+
+    '<div class="row"><span>Você recebe na Kiwify</span><b>'+brl(ex-kw)+'</b></div>'+
+    '<div class="fine">Calculado com as taxas de out/2026. <a href="#calculadora">Testar outros valores</a></div></div>'+
+    '</section>'+
+    '<h2 class="sec-title">Trilha</h2><div class="grid">'+
+    MODS.map(function(m,i){
+      return (m.id==='m19'?'<h2 class="sec-title" style="grid-column:1/-1;margin:14px 0 0">Módulos da Rota de 17 dias</h2>':'')+'<a class="mod'+(S.done[m.id]?' done':'')+'" href="#'+m.id+'"><div class="n"><span>Módulo '+(i+1)+' · '+m.time+'</span><span>'+(S.done[m.id]?'Concluído':'')+'</span></div><div class="t">'+m.t+'</div><div class="d">'+m.d+'</div></a>';
+    }).join('')+'</div>'+
+    '<div class="grid" style="margin-top:12px"><a class="mod" href="#calculadora"><div class="n"><span>Ferramenta</span></div><div class="t">Calculadora de taxas e custo por venda</div><div class="d">Quanto sobra por venda e quanto você pode pagar por cliente.</div></a>'+
+    '<a class="mod" href="#rota"><div class="n"><span>Ferramenta</span></div><div class="t">Rota de 17 dias</div><div class="d">Um dia por vez, com checklist, do caminho escolhido ao plano de 30 dias.</div></a>'+
+    '<a class="mod" href="#plano"><div class="n"><span>Ferramenta</span></div><div class="t">Plano de 14 dias</div><div class="d">Checklist diário até a primeira venda.</div></a></div>';
+  return h;
+}
+
+function explTop(id){
+  var e = EXPL[id]; if(!e) return '';
+  return '<div class="simple"><div class="k">Em palavras simples</div><p>'+e.simple+'</p>'+
+    '<div class="k" style="margin-top:12px">Ao final você vai saber</div>'+ul(e.learn)+'</div>'+
+    '<div class="ex"><div class="k">Exemplo prático (fictício)</div><p>'+e.ex+'</p></div>';
+}
+function explEnd(id){
+  var e = EXPL[id]; if(!e) return '';
+  return '<div class="box" style="margin-top:28px"><div class="k" style="color:var(--muted)">Resumo do módulo</div>'+ul(e.recap)+'</div>';
+}
+function glossList(q){
+  q = (q||'').toLowerCase().trim();
+  var l = GLOSS.filter(function(g){ return !q || g[0].toLowerCase().indexOf(q)>=0 || g[1].toLowerCase().indexOf(q)>=0; });
+  if(!l.length) return '<p class="fine">Nenhum termo encontrado.</p>';
+  return '<dl class="gl">'+l.map(function(g){ return '<div><dt>'+g[0]+'</dt><dd>'+g[1]+'</dd></div>'; }).join('')+'</dl>';
+}
+function viewGloss(){
+  return '<section class="read" style="max-width:760px"><h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Dicionário do iniciante</h1>'+
+   '<p class="lead">As palavras que você vai ouvir no mercado digital, explicadas sem rodeio.</p>'+
+   '<label for="gq">Buscar termo</label><input id="gq" type="search" placeholder="Ex.: CPA, checkout, afiliado" autocomplete="off">'+
+   '<div id="glList" style="margin-top:16px">'+glossList('')+'</div></section>';
+}
+
+function viewModule(i){
+  var m = MODS[i];
+  var h = '<article class="read"><a class="crumb" href="#trilha">← Trilha</a>'+
+    '<div class="eyebrow">Módulo '+(i+1)+' de '+MODS.length+' · '+m.time+'</div>'+
+    '<h1 style="margin-top:8px;font-size:clamp(1.8rem,5vw,2.6rem)">'+m.t+'</h1>'+
+    '<p class="lead">'+m.lead+'</p>'+ explTop(m.id) + m.body + explEnd(m.id) +
+    '<h2>Teste rápido</h2><div class="quiz">'+
+    m.quiz.map(function(q,qi){
+      var k = m.id+':'+qi, ch = S.quiz[k];
+      return '<div class="q"><p class="qt">'+q.q+'</p>'+
+        q.o.map(function(o,oi){
+          var cls = 'opt';
+          if(ch!==undefined){ if(oi===q.a) cls+=' right'; else if(oi===ch) cls+=' wrong'; }
+          return '<button class="'+cls+'" data-quiz="'+k+':'+oi+'" '+(ch!==undefined?'aria-disabled="true"':'')+'>'+o+'</button>';
+        }).join('')+
+        (ch!==undefined?'<p class="why"><b>'+(ch===q.a?'Certo. ':'Quase. ')+'</b>'+q.why+'</p>':'')+'</div>';
+    }).join('')+'</div>'+
+    '<div class="box tip" style="margin-top:22px"><div class="k">Tarefa prática</div><p>'+m.act+'</p></div>'+
+    '<div class="nav"><div>'+(i>0?'<a class="btn ghost" href="#'+MODS[i-1].id+'">← Anterior</a>':'')+'</div>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn'+(S.done[m.id]?' ghost':'')+'" data-done="'+m.id+'">'+(S.done[m.id]?'Concluído, desmarcar':'Marcar como concluído')+'</button>'+
+    (i<MODS.length-1?'<a class="btn ghost" href="#'+MODS[i+1].id+'">Próximo →</a>':'<a class="btn ghost" href="#rota">Rota de 17 dias →</a>')+'</div></div></article>';
+  return h;
+}
+
+function viewCalc(){
+  var c = S.calc;
+  return '<section class="read" style="max-width:none"><h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Calculadora</h1>'+
+   '<p class="lead" style="max-width:64ch">Veja quanto sobra por venda em cada plataforma e quanto você pode gastar para conquistar um cliente.</p>'+
+   '<div class="tool"><div class="panel">'+
+   '<label for="price">Preço do produto (R$)</label><input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="'+c.price+'">'+
+   '<label for="aff">Comissão de afiliado (%)</label><input id="aff" type="number" inputmode="decimal" min="0" max="100" step="1" value="'+c.aff+'"><div class="hint">Deixe 0 se você vende sozinho.</div>'+
+   '<label for="cost">Outros custos por venda (R$)</label><input id="cost" type="number" inputmode="decimal" min="0" step="0.01" value="'+c.cost+'"><div class="hint">Por exemplo, suporte ou ferramentas.</div>'+
+   '<hr style="border:0;border-top:1px solid var(--line);margin:16px 0 2px">'+
+   '<label for="cpc">Custo por clique no anúncio (R$)</label><input id="cpc" type="number" inputmode="decimal" min="0" step="0.01" value="'+c.cpc+'">'+
+   '<label for="conv">Conversão da página (%)</label><input id="conv" type="number" inputmode="decimal" min="0" step="0.1" value="'+c.conv+'"><div class="hint">De cada 100 visitas, quantas compram.</div>'+
+   '</div><div id="calcOut" class="panel"></div></div>'+
+   '<p class="fine" style="margin-top:14px;max-width:70ch">Taxas: Cakto e Kiwify, consultadas em set e out/2026. Não incluem a taxa de saque, o adicional de 2% do 3DS na Cakto, o imposto nem juros de parcelamento. Confira nas páginas oficiais.</p></section>';
+}
+
+function calcOut(){
+  var c = S.calc, p = +c.price||0, aff=(+c.aff||0), cost=+c.cost||0, cpc=+c.cpc||0, conv=+c.conv||0;
+  var keys = Object.keys(PLATS);
+  var rows = keys.map(function(k){
+    var pl=PLATS[k], t=taxa(p,pl), net=p-t, com=p*aff/100, profit=net-com-cost;
+    return {k:k, nome:pl.nome, taxa:t, net:net, com:com, profit:profit, prazo:pl.prazo};
+  });
+  var best = rows.reduce(function(a,b){return b.profit>a.profit?b:a;});
+  var cpa = conv>0 ? cpc/(conv/100) : null;
+  var h = '<h3>Quanto sobra por venda</h3>'+
+    '<div class="scroll"><table><thead><tr><th>Cenário</th><th>Taxa</th><th>Sobra</th><th>Recebimento</th></tr></thead><tbody>'+
+    rows.map(function(r){
+      return '<tr><td>'+r.nome+(r.k===best.k?' <span class="pill">menor custo</span>':'')+'</td><td class="num">'+brl(r.taxa)+'</td><td class="num'+(r.k===best.k?' best':'')+'">'+brl(r.profit)+'</td><td>'+r.prazo+'</td></tr>';
+    }).join('')+'</tbody></table></div>';
+  if(p>0){ h += '<p class="fine">Na melhor opção, a plataforma fica com '+(((p-best.net)/p*100)).toFixed(1).replace('.',',')+'% do preço'+(aff>0?' e o afiliado com '+aff+'%':'')+'.</p>'; }
+  h += '<h3 style="margin-top:20px">Tráfego pago</h3>';
+  if(cpa===null){ h += '<p class="fine">Informe o custo por clique e a conversão para ver o custo por venda.</p>'; }
+  else{
+    var lp = best.profit - cpa;
+    h += '<div class="formula">CPA estimado = '+brl(cpc)+' ÷ '+String(conv).replace('.',',')+'% = <b>'+brl(cpa)+'</b></div>'+
+      '<p>Com a opção de menor custo, o lucro por venda depois do anúncio é <b class="mono" style="color:'+(lp>=0?'var(--accent)':'var(--bad)')+'">'+brl(lp)+'</b>.</p>'+
+      '<p class="fine">CPA máximo para não ter prejuízo: <b class="mono">'+brl(Math.max(best.profit,0))+'</b>'+
+      (best.profit>0 && cpc>0 ? ' · conversão mínima necessária: <b class="mono">'+(cpc/best.profit*100).toFixed(1).replace('.',',')+'%</b>' : '')+'.</p>'+
+      (lp<0 ? '<div class="box warn"><div class="k">Atenção</div><p>Com esses números, cada venda por anúncio gera prejuízo. Melhore a conversão da página, aumente o ticket com order bump ou teste de novo com tráfego orgânico antes de investir.</p></div>' : '');
+  }
+  return h;
+}
+
+function viewPlan(){
+  var total=0, done=0;
+  PLAN.forEach(function(d,di){ d.i.forEach(function(_,ii){ total++; if(S.plan['d'+di+'-'+ii]) done++; }); });
+  var pct = Math.round(done/total*100);
+  return '<section class="read" style="max-width:760px"><h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Plano de 14 dias</h1>'+
+   '<p class="lead">Uma tarefa de cada vez, do público escolhido até o fechamento da primeira rodada de vendas. Seu progresso fica salvo neste navegador.</p>'+
+   '<div class="progress"><div class="bar"><i style="width:'+pct+'%"></i></div><span class="mono fine">'+done+'/'+total+'</span></div>'+
+   PLAN.map(function(d,di){
+     return '<div class="day"><h3>'+d.t+' <small>'+d.d+'</small></h3>'+
+       d.i.map(function(t,ii){
+         var k='d'+di+'-'+ii, on=!!S.plan[k];
+         return '<label class="chk'+(on?' on':'')+'" style="margin:0;font-weight:400"><input type="checkbox" data-plan="'+k+'"'+(on?' checked':'')+'><span>'+t+'</span></label>';
+       }).join('')+'</div>';
+   }).join('')+'</section>';
+}
+
+function viewRota(){
+  var c = rotaCounts(), pct = c.tot? Math.round(c.done/c.tot*100) : 0;
+  var picks = [['both','As duas formas'],['a','Divulgar como afiliado'],['e','Criar meu e-book']];
+  var h = '<section class="read" style="max-width:760px"><h1 style="font-size:clamp(1.8rem,5vw,2.6rem)">Rota de 17 dias</h1>'+
+    '<p class="lead">Um passo por dia, da escolha do caminho ao plano dos próximos 30 dias. Cada dia tem checklist e indica o módulo para estudar. Seu progresso fica salvo neste navegador.</p>'+
+    '<div class="progress"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div><span class="mono fine">'+c.done+'/'+c.tot+'</span></div>'+
+    '<div class="box" style="margin-top:20px"><div class="k" style="color:var(--muted)">Escolha o seu caminho</div><p style="margin:0 0 4px">A lista mostra só as tarefas da forma escolhida. Não sabe qual? Estude o módulo <a href="#m19">Duas formas de buscar renda</a>.</p>'+
+    '<div class="pick">'+picks.map(function(p){ return '<button class="btn'+(S.path===p[0]?'':' ghost')+'" data-path="'+p[0]+'" aria-pressed="'+(S.path===p[0])+'">'+p[1]+'</button>'; }).join('')+'</div></div>'+
+    '<div class="box tip"><div class="k">Como usar</div><ol class="rules">'+
+    ['Faça um dia por vez, sem pular etapas.','Reserve de 30 a 60 minutos por dia.','Anote tudo em um caderno ou pasta.','Marque os checklists para ver o seu avanço.','Ler não basta: faça as atividades de cada dia.'].map(function(t){return '<li>'+t+'</li>';}).join('')+
+    '</ol></div>';
+  ROTA.forEach(function(cp,ci){
+    h += '<div class="chap"><div class="chap-h"><h2>'+cp.cap+': '+cp.name+'</h2><span class="mono">'+cp.range+' · '+c.per[ci][1]+'/'+c.per[ci][0]+'</span></div><p class="chap-sub">'+cp.sub+'</p>';
+    cp.days.forEach(function(dy,di){
+      h += '<div class="day"><h3>'+dy.t+' <small>'+dy.d+'</small></h3>';
+      dy.i.forEach(function(it,ii){
+        if(!pathOk(it)) return;
+        var k='r'+ci+'-'+di+'-'+ii, on=!!S.rota[k];
+        h += '<label class="chk'+(on?' on':'')+'" style="margin:0;font-weight:400"><input type="checkbox" data-rota="'+k+'"'+(on?' checked':'')+'><span>'+it[0]+(it[1]?'<span class="pathtag">'+(it[1]==='a'?'afiliado':'e-book')+'</span>':'')+'</span></label>';
+      });
+      h += '<span class="mref">Estudar: '+dy.mod.map(modLink).join(' · ')+'</span></div>';
+    });
+    h += '</div>';
+  });
+  h += '<div class="box warn" style="margin-top:34px"><div class="k">Aviso importante</div><p>Esta rota ensina um processo prático. Ela não promete vendas, renda ou resultados garantidos em 17 dias. Os resultados dependem da sua dedicação, da sua oferta, do seu público e da consistência das suas ações.</p></div></section>';
+  return h;
+}
+
+/* ---------- rota ---------- */
+function route(keepScroll){
+  var y = window.scrollY;
+  var hsh = (location.hash||'').replace('#','') || 'trilha';
+  var tab = 'trilha';
+  var mi = MODS.findIndex(function(m){return m.id===hsh;});
+  if(hsh==='calculadora'){ app.innerHTML = viewCalc(); document.getElementById('calcOut').innerHTML = calcOut(); tab='calculadora'; }
+  else if(hsh==='plano'){ app.innerHTML = viewPlan(); tab='plano'; }
+  else if(hsh==='rota'){ app.innerHTML = viewRota(); tab='rota'; }
+  else if(hsh==='dicionario'){ app.innerHTML = viewGloss(); tab='dicionario'; }
+  else if(mi>=0){ app.innerHTML = viewModule(mi); }
+  else { app.innerHTML = viewHome(); }
+  document.querySelectorAll('.tab').forEach(function(a){
+    if(a.getAttribute('data-tab')===tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, keepScroll ? y : 0);
+}
+
+app.addEventListener('click', function(e){
+  var t = e.target.closest('[data-quiz],[data-done],[data-path]');
+  if(!t) return;
+  if(t.hasAttribute('data-path')){
+    S.path = t.getAttribute('data-path'); save(); route(true);
+  } else if(t.hasAttribute('data-quiz')){
+    var p = t.getAttribute('data-quiz').split(':');
+    var key = p[0]+':'+p[1];
+    if(S.quiz[key]!==undefined) return;
+    S.quiz[key] = +p[2]; save(); route(true);
+  } else {
+    var id = t.getAttribute('data-done');
+    if(S.done[id]) delete S.done[id]; else S.done[id]=true;
+    save(); route(true);
+  }
+});
+app.addEventListener('change', function(e){
+  var t = e.target;
+  if(t.hasAttribute && t.hasAttribute('data-plan')){
+    var k = t.getAttribute('data-plan');
+    if(t.checked) S.plan[k]=true; else delete S.plan[k];
+    save(); route(true);
+  } else if(t.hasAttribute && t.hasAttribute('data-rota')){
+    var rk = t.getAttribute('data-rota');
+    if(t.checked) S.rota[rk]=true; else delete S.rota[rk];
+    save(); route(true);
+  }
+});
+app.addEventListener('input', function(e){
+  var id = e.target.id;
+  if(id==='gq'){ document.getElementById('glList').innerHTML = glossList(e.target.value); return; }
+  if(['price','aff','cost','cpc','conv'].indexOf(id)>=0){
+    S.calc[id] = e.target.value===''? 0 : parseFloat(e.target.value);
+    save();
+    document.getElementById('calcOut').innerHTML = calcOut();
+  }
+});
+window.addEventListener('hashchange', function(){ route(false); });
+route(false);
+</script>
+
+</body></html>
